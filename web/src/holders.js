@@ -2,7 +2,7 @@
 import qrcode from 'qrcode-generator';
 import { hash, newCode, roundAt, timeOf } from './bowl.js';
 import { parseHeld, readHeld, runs, sealHeld } from './held.js';
-import { $, count, el, fileName, save, svg, when } from './view.js';
+import { $, EMAIL, count, crowded, el, fileName, kinds, save, svg, when } from './view.js';
 
 const API = '/glass-bowl/api', HOME = 'https://draconitic.com/glass-bowl/draw/', MOST = 20000;
 const say = (id, text, bad) => { $(id).textContent = text; $(id).classList.toggle('bad', !!bad); };
@@ -19,7 +19,9 @@ function words() {
   if (!$('names').value.trim() || !$('to').value) return say('in-say', '');
   try {
     const { from, to, held } = read(), none = unsoldOf(from, to, held), list = runs(none);
-    say('in-say', `${count(held.size, 'ticket')} sold. ${none.length ? `Nobody bought ${list.length > 200 ? count(none.length, 'number') : list}.` : 'Every number has a holder.'}`);
+    // A phone number or an address beside the name would have to be typed too.
+    const more = [...held.values()].filter((s) => crowded(s) || (!EMAIL.test(s) && /\d{3}.?\d{4}/.test(s))).length;
+    say('in-say', `${count(held.size, 'ticket')} sold. ${none.length ? `Nobody bought ${list.length > 200 ? count(none.length, 'number') : list}.` : 'Every number has a holder.'}${more ? ` ${count(more, 'ticket has', 'tickets have')} more than a name, such as a phone number. Buyers have to type all of it, so leave only the name.` : ''}`, !!more);
   } catch (e) { say('in-say', e.message, true); }
 }
 
@@ -42,10 +44,11 @@ async function sealNow() {
   $('seal').disabled = false;
 }
 
+const given = () => kinds(S.held.map(([, s]) => s));
 const linkOf = (won = []) => `${HOME}?n=${S.number}#${new URLSearchParams([['k', S.key], ...won.map((w) => ['w', w])])}`;
 function done() {
   const f = parseHeld(S.sealed), t = timeOf(f.round);
-  winners = [];
+  winners = []; $('named').checked = !S.held.some(([, s]) => EMAIL.test(s));
   $('make').hidden = true; $('done').hidden = $('cert').hidden = false;
   $('done-number').textContent = `List ${S.number}`;
   $('done-title').textContent = f.title;
@@ -57,7 +60,7 @@ function notice() {
   const f = parseHeld(S.sealed), t = when(timeOf(f.round));
   $('named-label').hidden = !winners.length; $('post-h').textContent = winners.length ? 'To send after the draw' : 'To send before the draw';
   $('notice').value = !winners.length
-    ? `${f.title}\n\nThe draw is ${t}. All ${count(f.sold, 'ticket')} sold are on list ${S.number}, which is sealed. Nobody can add a ticket or change a name on it now.\n\nEnter your ticket’s number and your name here to see that it’s on the list. If it isn’t, tell us before the draw:\n${linkOf()}`
+    ? `${f.title}\n\nThe draw is ${t}. All ${count(f.sold, 'ticket')} sold are on list ${S.number}, which is sealed. Nobody can add a ticket or change a name on it now.\n\nTo see that yours is on the list, open this page and enter its number and the ${given()} you gave. If it isn’t there, tell us before the draw:\n${linkOf()}`
     : `${f.title}: ${winners.length > 1 ? 'the winning tickets are' : 'the winning ticket is'} ${winners.map((w) => ($('named').checked ? `${w.n} (${w.name})` : w.n)).join(', ')}.\n\nWho holds each ticket was sealed on ${when(S.at)}. Check the winners here, or your own ticket:\n${linkOf(winners.map((w) => ($('named').checked ? `${w.n} ${w.name}` : `${w.n}`)))}`;
 }
 
@@ -74,7 +77,7 @@ function sheet(f, t) {
     el('p', {}, `${count(f.sold, 'ticket')} ${f.sold === 1 ? 'was' : 'were'} sold, with numbers from ${f.from} to ${f.to}. A list of who holds each one was sealed ${when(S.at)}. Nobody can add a ticket or change a name on it now, and that includes the people running this raffle.`),
     el('h3', {}, 'Is your ticket on the list?'),
     code(linkOf()),
-    el('p', {}, 'Scan this, then enter the number of your ticket and your name as you gave it. If they aren’t on the list together, tell us before the draw.'),
+    el('p', {}, `Scan this, then enter the number of your ticket and the ${given()} you gave. If they aren’t on the list together, tell us before the draw.`),
     el('p', {}, 'After the draw, the same page shows whether the winners named are the ones who held those tickets.'),
     el('p', { className: 'gb-small' }, linkOf()),
     el('p', { className: 'gb-small' }, `List ${S.number} at draconitic.com/glass-bowl. Fingerprint: ${f.print}`));

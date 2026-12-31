@@ -1,12 +1,13 @@
-// The files people keep, in a real browser: node walk-files.mjs BASE SHOTS PUPPETEER lottery|giveaway
+// The files people keep, in a real browser: node walk-files.mjs BASE SHOTS PUPPETEER lottery|giveaway|holders
 // lottery: the results file of a school draw, with cells that spreadsheets like to change.
 // giveaway: entrants with email addresses, the private file opened again before and after the draw.
+// holders: ticket holders who gave an email address.
 // Each seals one real list on the register at BASE, with made-up entries.
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-const [base, shots, puppeteerAt, what, title = what === 'lottery' ? 'A made-up school' : 'A made-up giveaway by email'] = process.argv.slice(2), files = join(shots, `${what}-${Date.now()}`);
+const [base, shots, puppeteerAt, what, title = { lottery: 'A made-up school', holders: 'A made-up raffle by email' }[what] || 'A made-up giveaway by email'] = process.argv.slice(2), files = join(shots, `${what}-${Date.now()}`);
 mkdirSync(files, { recursive: true });
 const b = await createRequire(import.meta.url)(puppeteerAt).launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-first-run'] });
 const wait = (ms) => new Promise((f) => setTimeout(f, ms)), sent = [];
@@ -42,6 +43,15 @@ if (what === 'lottery') {
   await until(l, 'draw', 'disabled', true); await l.bringToFront(); await l.click('#draw');
   await l.waitForFunction(() => !document.getElementById('after').hidden, { timeout: 30000 }); await l.click('#get-results'); await wait(800);
   const live = readFileSync(file('results'), 'utf8').match(/(^|[,\n])"?[=+@-][^,\n]*/g); console.log('drawn:', await text(l, 'draw-say'), '| cells a spreadsheet would run:', live?.length || 'none'); await shot(l, 'lottery');
+} else if (what === 'holders') {
+  const p = await open('/glass-bowl/holders/'); await put(p, 'to', '20');
+  await put(p, 'names', '1\tAda Quill\t812-555-0142\n2 Ben Marsh <ben@example.com>\n3 Cleo Tan'); console.log('more than a name:', await text(p, 'in-say'));
+  await put(p, 'names', '1-4 ada.quill@example.com\n5, 7 Ben.Marsh@Example.com\n8,"99red@example.org"\n9\t1.2@example.org\n10-14 Hana Petrov'); console.log('list:', await text(p, 'in-say')); names.push('ada.quill', 'ben.marsh', '99red', 'hana');
+  await p.type('#title', title); await p.click('#seal'); await p.waitForFunction(() => !document.getElementById('done').hidden, { timeout: 20000 });
+  const post = await text(p, 'notice'), link = post.match(/\/glass-bowl\/draw\/\S+/)[0]; console.log('post:', post); console.log('sheet:', (await text(p, 'cert-sheet')).match(/Scan this[^.]*\./)[0]);
+  await p.click('#get-keep'); await wait(800); const l = await again('/glass-bowl/holders/', file('KEEP'), 'done-title'); await put(l, 'drawn', '7'); await l.click('#draw button'); console.log('after:', await text(l, 'notice'), '| names shown:', await l.$eval('#named', (e) => e.checked));
+  const seen = await open(link, 390, 844); for (const [n, who] of [['5', 'ben.marsh@example.com'], ['5', 'Ben Marsh'], ['8', '99RED@example.org'], ['9', '1.2@example.org'], ['12', 'hana petrov'], ['12', '']]) { await seen.bringToFront(); await put(seen, 'h-number', n); await put(seen, 'h-name', who); await seen.click('#h-ask button'); console.log('  ', n, who, '→', await text(seen, 'h-mine')); }
+  await shot(seen, 'holders-phone'); console.log('phone overflow', await seen.evaluate(() => document.documentElement.scrollWidth - innerWidth));
 } else {
   const list = ['ada.quill@example.com', 'Ben.Marsh@Example.com', 'cleo+news@example.org', "o'neil@example.com", 'ZOË@exämple.com', 'dev_stone@example.net', 'BEN.MARSH@example.COM', 'fay@example.com', 'gus-mori@example.co.uk', 'hana@example.com', 'ivo@example.com', 'jun@example.com'];
   names.push(...list.map((x) => x.split('@')[0].toLowerCase()));

@@ -26,7 +26,7 @@ export function showGiveaway(file, meta, again) {
     if (!tidy(asked)) return $('g-mine').replaceChildren();
     const e = look(asked), more = e?.slips > 1 ? ` ${count(e.slips, 'entry', 'entries')}.` : '';
     $('g-mine').replaceChildren(el('p', { className: 'gb-big' + (!e ? ' bad' : e.won ? ' won' : '') }, !e ? `${asked} isn’t in this draw` : !result ? `${asked} is in the draw` : e.won ? `${asked} won` : `${asked} didn’t win`),
-      el('p', {}, !e ? (result || t < Date.now() ? 'Check the spelling. If it’s right, this name wasn’t in the draw.' : `Check the spelling. If it’s right, tell whoever runs the draw before ${when(t)}. It can’t be added afterwards.`)
+      el('p', {}, !e ? (result || t < Date.now() ? 'Check the spelling, and type what you entered with: your name, your username or your email address. If it still isn’t found, it wasn’t in the draw.' : `Check the spelling, and type what you entered with: your name, your username or your email address. If it still isn’t found, tell whoever runs the draw before ${when(t)}. It can’t be added afterwards.`)
         : !result || e.won ? more : `It’s number ${e.place} in line if a prize isn’t claimed.${more}`));
   };
   $('g-ask').hidden = !key;
@@ -43,7 +43,7 @@ export function showGiveaway(file, meta, again) {
     $('g-won').replaceChildren(...won.map((x, i) => el('li', {}, el('span', {}, all && offers > 1 ? `Winner ${i + 1}` : 'Winner'), el('b', {}, x.name))),
       ...wrong.map((x) => el('li', {}, el('span', {}, 'Named in this link, and didn’t win'), el('b', { className: 'bad' }, x.name))));
     if (!named.length) { $('g-clock').hidden = false; $('g-clock').textContent = count(offers, 'winner'); }
-    $('g-next').textContent = named.length && !all ? `${count(offers - won.length, 'winner')} not named in this link.` : !named.length ? 'Type your name to see whether you’re one.' : '';
+    $('g-next').textContent = named.length && !all ? `${count(offers - won.length, 'winner')} not named in this link.` : !named.length ? 'Type what you entered with to see whether you’re one.' : '';
     $('g-h').textContent = 'Did you win?';
     $('g-checks').replaceChildren(...[[!!meta.at && meta.at < t, meta.at ? `The names were sealed ${away(t - meta.at)} before the number existed.` : 'This file doesn’t say when the names were sealed. The register does.'],
       [real, real ? 'The number is the beacon’s own, for the time that was set beforehand.' : 'The number doesn’t carry the beacon’s signature.'],

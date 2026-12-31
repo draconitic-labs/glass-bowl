@@ -27,7 +27,7 @@ export function showHeld(meta) {
   $('h-sold').hidden = !!won.length; $('h-sold').textContent = count(f.sold, 'ticket');
   $('h-won').replaceChildren(...won.map((w) => el('li', {}, el('span', {}, `Ticket ${w.n}`), w.ok ? el('b', {}, w.name || 'Sold') : el('b', { className: 'bad' }, w.name || w.why), !w.ok && w.name ? el('span', {}, w.why) : null)));
   $('h-next').textContent = !won.length ? '' : !past ? 'The time set for the draw hasn’t come yet.' : won.every((w) => w.ok && w.name) ? `${won.length > 1 ? 'These names were' : 'This name was'} sealed to ${won.length > 1 ? 'these tickets' : 'this ticket'} ${away(t - meta.at)} before the time set for the draw.`
-    : won.every((w) => w.ok) ? 'The link doesn’t name the holders. Whoever holds the ticket can enter their name below.' : '';
+    : won.every((w) => w.ok) ? 'The link doesn’t name the holders. Whoever holds the ticket can look it up below.' : '';
 
   $('h-ask').hidden = !key;
   const mine = (big, small, kind) => $('h-mine').replaceChildren(el('p', { className: `gb-big ${kind || ''}` }, big), el('p', {}, small || ''));
@@ -36,14 +36,14 @@ export function showHeld(meta) {
     const { n, name } = asked, is = whose(f, key, n, name);
     if (is === 'none') return mine(`There’s no ticket ${n}`, `The numbers go from ${f.from} to ${f.to}.`, 'bad');
     if (is === 'unsold') return mine(`Ticket ${n} is sealed as not sold`, `Check the number. ${tell}`, 'bad');
-    if (is === 'other') return mine(`Ticket ${n} has another name`, `Check the spelling against your stub. ${tell}`, 'bad');
+    if (is === 'other') return mine(`Ticket ${n} has another name`, `Check the spelling against your stub. If you gave an email address, try that. ${tell}`, 'bad');
     mine(`Ticket ${n} is ${name}’s`, 'The name was sealed with this number, and it can’t be changed.', 'won');
   };
   if (!key) $('h-mine').replaceChildren(el('p', {}, 'The last part of the link is missing. Use the whole link from whoever runs the raffle.'));
   $('h-ask').onsubmit = (e) => {
     e.preventDefault();
     const n = $('h-number').value.trim(), name = $('h-name').value.trim();
-    if (!/^\d{1,9}$/.test(n) || !plain(name)) return mine('Enter the number and the name', '', 'bad');
+    if (!/^\d{1,9}$/.test(n) || !plain(name)) return mine('Enter the number, and the name or email address you gave', '', 'bad');
     asked = { n: +n, name }; look();
   };
   if (asked && key) look();

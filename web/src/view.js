@@ -39,6 +39,13 @@ export function save(name, text, type = 'text/plain') {
 }
 export const fileName = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'draw';
 
+// ---- what people typed when they entered: a name, a username or an email address ----
+export const EMAIL = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+const kindOf = (s) => (EMAIL.test(s) ? 'email address' : s.startsWith('@') ? 'username' : 'name');
+export const kinds = (all) => ['name', 'username', 'email address'].filter((k) => all.some((s) => kindOf(s) === k)).join(', ').replace(/, ([^,]*)$/, ' or $1');
+// An address with something else beside it. Nobody would type that to find themselves.
+export const crowded = (s) => !EMAIL.test(s.replace(/^@/, '')) && /[^\s@]@[^\s@]+\.[^\s@]/.test(s);
+
 // ---- the rule in words ----
 export function whoWords(who, groups) {
   if (who === '*') return 'everyone still waiting';
