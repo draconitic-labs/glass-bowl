@@ -1,7 +1,8 @@
 // The page of one draw. A family needs its code, and everything is worked out here.
-import { check, cleanCode, find, numbersOf, own, parse, showCode, takes, timeOf } from './bowl.js';
+import { check, cleanCode, find, isGiveaway, numbersOf, own, parse, showCode, takes, timeOf } from './bowl.js';
 import { genuine } from './beacon.js';
 import { certificate } from './certificate.js';
+import { showGiveaway } from './names.js';
 import { showRaffle } from './numbers.js';
 import { $, away, count, el, stageWords, ticketLine, when, whoWords } from './view.js';
 
@@ -41,6 +42,7 @@ function page() {
   $('round').textContent = `Round ${draw.round.toLocaleString('en-US')} of drand’s quicknet`;
   const numbers = numbersOf(file);
   if (numbers) return showRaffle(file, meta, numbers);
+  if (isGiveaway(draw)) return showGiveaway(file, meta, open);
   $('ask-h').textContent = result ? 'Your result' : 'Are you in it?';
   if (location.hash.length > 1) { $('code').value = showCode(cleanCode(decodeURIComponent(location.hash.slice(1)))); look(); }
 }

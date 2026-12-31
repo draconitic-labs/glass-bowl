@@ -6,6 +6,8 @@ With Glass Bowl, the list is sealed before the number that decides the draw exis
 
 [Run a draw](https://draconitic.com/glass-bowl/run/) or [look at a finished one](https://draconitic.com/glass-bowl/draw/?n=1#F3ZW67W0Z645AYAE). A [raffle](https://draconitic.com/glass-bowl/raffle/) is simpler, because its tickets already have numbers: set how many there are, the prizes and the time, and [the winners come out](https://draconitic.com/glass-bowl/draw/?n=3) on a page that everyone can open.
 
+For a [giveaway](https://draconitic.com/glass-bowl/giveaway/), paste the names and post the link. Anyone can type a name to see that it's in before the draw, and [the page of the result](https://draconitic.com/glass-bowl/draw/?n=4#k=NBKAK95H3C1EARC2&w=%40kit&w=%40ivo&w=%40jun_park) checks each winner that is named.
+
 ## How a draw goes
 
 1. **Seal.** The organiser pastes the entries into a web page, sets the seats and says who goes first. The page gives every family a random code. A public register gets the rule, the time of the draw and one SHA-256 hash for each entry.

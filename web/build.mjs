@@ -8,7 +8,7 @@ import { build } from 'esbuild';
 
 const here = dirname(fileURLToPath(import.meta.url)), [out = join(here, 'dist'), site] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-await build({ entryPoints: ['home', 'run', 'raffle', 'draw'].map((n) => join(here, 'src', n + '.js')), bundle: true, minify: true, format: 'esm', target: 'es2022', outdir: out, legalComments: 'none' });
+await build({ entryPoints: ['home', 'run', 'raffle', 'giveaway', 'draw'].map((n) => join(here, 'src', n + '.js')), bundle: true, minify: true, format: 'esm', target: 'es2022', outdir: out, legalComments: 'none' });
 cpSync(join(here, 'page'), out, { recursive: true });
 const v = (f) => createHash('sha256').update(readFileSync(join(out, f))).digest('hex').slice(0, 10);
 

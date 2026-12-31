@@ -17,7 +17,7 @@ robots: noindex
       <p id="state"></p>
     </div>
     <div id="raffle" hidden>
-      <div class="gb-board"><p id="r-clock" role="timer"></p><ol id="r-won"></ol></div>
+      <div class="gb-board"><p id="r-clock" class="gb-clock" role="timer"></p><ol id="r-won"></ol></div>
       <p id="r-next"></p>
       <div class="gb-desk">
         <section class="gb-part">
@@ -32,6 +32,25 @@ robots: noindex
           <h2>The rule</h2>
           <p id="r-rule"></p>
           <ul id="r-checks" class="gb-checks"></ul>
+        </section>
+      </div>
+    </div>
+    <div id="give" hidden>
+      <div class="gb-board"><p id="g-clock" class="gb-clock" role="timer"></p><ol id="g-won" class="gb-names"></ol></div>
+      <p id="g-next" role="status"></p>
+      <div class="gb-desk">
+        <section class="gb-part">
+          <h2 id="g-h">Are you in it?</h2>
+          <form id="g-ask">
+            <label for="g-name">The name or address you entered with</label>
+            <div class="gb-do"><input type="text" id="g-name" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200"><button class="fg-btn primary">Look</button></div>
+          </form>
+          <div id="g-mine" class="gb-mine" role="status"></div>
+        </section>
+        <section class="gb-part">
+          <h2>The rule</h2>
+          <p id="g-rule"></p>
+          <ul id="g-checks" class="gb-checks"></ul>
         </section>
       </div>
     </div>

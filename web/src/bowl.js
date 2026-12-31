@@ -123,6 +123,18 @@ export function drawNumbers(file, numbers, random) {
   return { entries, result, order: result.entries.slice().sort((a, b) => (a.ticket < b.ticket ? -1 : 1)).map((e) => +e.code) };
 }
 
+// ---- giveaways ----
+// The code of an entrant comes from the name and one key for the whole draw. Whoever has the key can
+// look up a name, and nobody can put another name on a code once the list is sealed.
+export const tidy = (s) => s.normalize('NFKC').replace(/\p{Cf}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/^@/, '');
+export const nameCode = (key, name) => Array.from(sha256(utf8ToBytes(`name ${key} ${tidy(name)}`)).slice(0, 16), (x) => ALPHABET[x & 31]).join('');
+// people: [{ name, times }]. Everyone has one place at most, and a slip for each time they entered.
+export const giveaway = (title, round, winners, key, people) => ({
+  entries: people.map((p) => ({ code: nameCode(key, p.name), child: 1, list: 1, groups: '', slips: p.times })),
+  draw: { title, round, tickets: 'each', waiting: 'tickets', groups: [], lists: [{ name: 'Entrants', seats: winners, stages: [{ share: 'all', who: '*' }] }] },
+});
+export const isGiveaway = (draw) => draw.lists.length === 1 && draw.lists[0].name === 'Entrants' && !draw.groups.length;
+
 // ---- files ----
 // The chance of a place for each kind of entry, counted over many draws of the same list. The tickets
 // come from the browser and not from SHA-256, because thousands of draws would take too long.

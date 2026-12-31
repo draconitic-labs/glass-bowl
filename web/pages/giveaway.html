@@ -1,0 +1,73 @@
+path: giveaway/
+title: Pick a giveaway winner that anyone can check | Glass Bowl
+social: Pick a winner that anyone can check
+description: Paste the names, set the time and post the link. Everyone can see that they’re in before the draw, and check the winners after it.
+script: giveaway.js
+---
+<main id="main" class="fg-workspace gb">
+  <div class="gb-top">
+    <p class="gb-back"><a href="/glass-bowl/">Glass Bowl</a></p>
+    <h1>Pick a winner</h1>
+    <p>Paste the names, set the time and post the link. Everyone can see that they’re in before the draw, and check the winners after it.</p>
+  </div>
+
+  <div id="make">
+    <section class="gb-part">
+      <h2>Who’s in it</h2>
+      <label for="names">One name on each line. Usernames and email addresses work too. They stay on this device.</label>
+      <textarea id="names" spellcheck="false" autocomplete="off" placeholder="@ada_quill&#10;@ben.marsh&#10;@cleo"></textarea>
+      <p id="in-say" class="gb-say" role="status"></p>
+      <div class="gb-opts">
+        <label><span>Winners</span><input type="number" id="winners" min="1" max="9999" inputmode="numeric" value="1"></label>
+        <label><span>If a name is there twice</span><select id="twice"><option value="once">It counts once</option><option value="each">Every time is a chance</option></select></label>
+      </div>
+    </section>
+    <section class="gb-part">
+      <h2>When</h2>
+      <div class="gb-opts">
+        <label class="wide"><span>Name of the giveaway</span><input type="text" id="title" maxlength="120" autocomplete="off" placeholder="New year book giveaway"></label>
+        <label><span>Draw</span><select id="soon"><option value="5">In 5 minutes</option><option value="60">In an hour</option><option value="at">At a time I set</option></select></label>
+        <label id="at-label" hidden><span>Date and time</span><input type="datetime-local" id="at"></label>
+      </div>
+      <p class="gb-hint">Seal the list once entries are closed. After that nothing can be changed, by you or by us.</p>
+      <div class="gb-do"><button type="button" class="fg-btn primary" id="seal">Seal the list</button><a class="fg-btn small" href="/glass-bowl/draw/?n=4#k=NBKAK95H3C1EARC2&amp;w=%40kit&amp;w=%40ivo&amp;w=%40jun_park">See a finished one</a><label class="fg-btn small gb-file">Open a sealed one<input type="file" id="old" accept=".json,application/json"></label></div>
+      <p id="seal-say" class="gb-say" role="status"></p>
+    </section>
+    <section class="gb-part gb-read">
+      <h2>What people can check</h2>
+      <p>Before the draw, anyone with the link can type a name and see that it’s in. Afterwards the page takes the winners you name and checks each one against the sealed list and the number.</p>
+      <p>It can’t show that you put every entry on the list, so give people time to look. And someone could seal ten lists and post the one they liked, so post the link before the draw.</p>
+      <p>Whoever has the link can try any name, and see whether that name entered. If your list has email addresses, send the link to the entrants and leave it off public pages.</p>
+    </section>
+    <section class="gb-part gb-read">
+      <h2>In the UK</h2>
+      <p>The advertising code says the prizes in a prize draw go out “in accordance with the laws of chance and, unless winners are selected by a computer process that produces verifiably random results, by an independent person, or under the supervision of an independent person” (<a href="https://www.asa.org.uk/type/non_broadcast/code_section/08.html">rule 8.24</a>). If a computer picks, “<a href="https://www.asa.org.uk/advice-online/promotional-marketing-prize-draws.html">the ASA would expect to see evidence of this</a>.”</p>
+      <p>The record you download after the draw has the names in the order drawn, the time the list was sealed, the number and its signature, and how each ticket is worked out. Whether that’s enough is for the ASA to say. The rest of the code, such as what the terms have to include, is up to you.</p>
+    </section>
+  </div>
+
+  <section id="done" class="gb-part" hidden>
+    <p id="done-number" class="gb-tag"></p>
+    <h2 id="done-title"></h2>
+    <p id="done-when"></p>
+    <div class="gb-board"><p id="clock" class="gb-clock" role="timer"></p><ol id="won" class="gb-names"></ol></div>
+    <p id="draw-say" class="gb-say" role="status"></p>
+    <div class="gb-do"><button type="button" class="fg-btn primary" id="retry" hidden>Try again</button></div>
+    <div class="gb-desk">
+      <section class="gb-part">
+        <h2 id="post-h">Post this now</h2>
+        <textarea id="notice" rows="8" aria-label="What to post"></textarea>
+        <div class="gb-do"><button type="button" class="fg-btn primary" id="copy">Copy</button><label id="named-label" hidden><input type="checkbox" id="named"> With the winners’ names</label></div>
+      </section>
+      <section class="gb-part">
+        <h2>Files to keep</h2>
+        <p>If you close this page before the draw, you need the private file to open it again. It has the names in it.</p>
+        <div class="gb-do"><button type="button" class="fg-btn small" id="get-keep">The private file</button></div>
+        <div id="after" hidden>
+          <p>The record has the names, the winners and how they were found. Keep it in case somebody asks. The observer’s file has codes and no names.</p>
+          <div class="gb-do"><button type="button" class="fg-btn small" id="get-record">The record</button><button type="button" class="fg-btn small" id="get-open">For an observer</button></div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>

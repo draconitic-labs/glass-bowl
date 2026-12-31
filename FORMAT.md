@@ -77,3 +77,17 @@ One line for each entry. With this part, `bowl-check` can go over the whole draw
 In a raffle the number on the ticket is the code, with zeros in front to make 16 digits. There is one list, named `Tickets 1 to 480` after the first and the last number, with one seat for each prize. The first prize goes to the lowest ticket, the second to the next, and so on. Numbers nobody bought have no entry.
 
 None of it is secret, so the register keeps only the first part and the page of the draw works out the rest.
+
+## Giveaways
+
+A giveaway has one list, named `Entrants`, with one seat for each winner. The draw has a key of its own, written like a code. An entrant's code comes from the key and the name:
+
+```
+name KEY NAME
+```
+
+Take the SHA-256 of that line without a line feed. Each of the first 16 bytes gives one character of the code: its lowest five bits, counted into `0123456789ABCDEFGHJKMNPQRSTVWXYZ`.
+
+`NAME` is in Unicode's NFKC form and in lower case, without invisible format characters (category Cf), with each run of spaces as one space, none at the ends, and no `@` at the start. `CHILD` is always 1. `SLIPS` is how many times the name entered.
+
+The page of the draw reads the key from its own address, after the `#`: `#k=KEY`. Each winner's name can follow as `&w=NAME`. A browser never sends that part, and the page checks each name against the sealed list.
