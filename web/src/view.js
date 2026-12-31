@@ -59,19 +59,20 @@ export const stageWords = (s, groups, first) => `For ${whoWords(s.who, groups)}:
 // with a mark at its cut-off. Whoever is left of the mark is in.
 const at = (hex) => parseInt(hex.slice(0, 8), 16) / 0x100000000;
 export function ticketLine(draw, k, cuts, dots, opts = {}) {
-  const all = draw.lists[k].stages, show = opts.steps || all.map((_, i) => i), W = 960, H = opts.height || 58, L = 8, R = 8, w = W - L - R;
+  const slim = innerWidth < 700, all = draw.lists[k].stages, show = opts.steps || all.map((_, i) => i), W = slim ? 440 : 960, H = slim ? 72 : 58, L = 8, R = 8, w = W - L - R;
   const root = svg('svg', { viewBox: `0 0 ${W} ${show.length * H + 6}`, class: 'gb-line', role: 'img', 'aria-label': opts.label || '' });
   show.forEach((i, row) => {
     const s = all[i], y = row * H + 38, c = cuts?.[i];
     const x = c === undefined || c === 'none' ? L : c === 'all' ? W - R : L + at(c) * w;
     const g = svg('g', { class: 'step' });
     const label = svg('text', { x: L, y: y - 20, class: 'name' });
-    label.textContent = `${i + 1}. ${whoWords(s.who, draw.groups)}`.replace(/^(\d+\. )(.)/, (_, a, b) => a + b.toUpperCase());
+    const words = `${i + 1}. ${whoWords(s.who, draw.groups)}`.replace(/^(\d+\. )(.)/, (_, a, b) => a + b.toUpperCase());
+    label.textContent = slim && words.length > 56 ? words.slice(0, 54).trimEnd() + '…' : words;
     g.append(label, svg('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'track' }));
     if (c !== undefined) {
       if (c !== 'none') g.append(svg('line', { x1: L, x2: x, y1: y, y2: y, class: 'in' }));
       g.append(svg('line', { x1: x, x2: x, y1: y - 11, y2: y + 11, class: 'cut' }));
-      const t = svg('text', { x: W - R, y: y - 20, class: 'end', 'text-anchor': 'end' });
+      const t = svg('text', { x: W - R, y: slim ? y + 25 : y - 20, class: 'end', 'text-anchor': 'end' });
       t.textContent = opts.known && !dots.some((d) => (d.stage === null || d.stage >= i) && takes(s.who, d, d.inn || new Set())) ? 'nobody at this step' : c === 'all' ? 'everyone gets in' : c === 'none' ? 'no seats left' : '';
       g.append(t);
     }

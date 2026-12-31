@@ -16,7 +16,26 @@ robots: noindex
       <h1 id="name"></h1>
       <p id="state"></p>
     </div>
-    <div class="gb-desk">
+    <div id="raffle" hidden>
+      <div class="gb-board"><p id="r-clock" role="timer"></p><ol id="r-won"></ol></div>
+      <p id="r-next"></p>
+      <div class="gb-desk">
+        <section class="gb-part">
+          <h2>Your ticket</h2>
+          <form id="r-ask">
+            <label for="r-number">The number on it</label>
+            <div class="gb-do"><input type="text" id="r-number" inputmode="numeric" autocomplete="off" maxlength="9"><button class="fg-btn primary">Look</button></div>
+          </form>
+          <div id="r-mine" class="gb-mine" role="status"></div>
+        </section>
+        <section class="gb-part">
+          <h2>The rule</h2>
+          <p id="r-rule"></p>
+          <ul id="r-checks" class="gb-checks"></ul>
+        </section>
+      </div>
+    </div>
+    <div class="gb-desk" id="families">
       <section class="gb-part gb-you">
         <h2 id="ask-h">Are you in it?</h2>
         <form id="ask">
@@ -38,7 +57,8 @@ robots: noindex
       <p id="sealed-at"></p>
       <dl class="gb-facts"><dt>Fingerprint of the list</dt><dd id="print"></dd><dt>The number</dt><dd id="random"></dd><dt>Where it comes from</dt><dd id="round"></dd></dl>
       <div class="gb-do"><a class="fg-btn small" id="get-sealed" href="/glass-bowl/">The sealed list</a><a class="fg-btn small" id="get-stamp" href="/glass-bowl/">Its timestamp</a>
-        <label class="fg-btn small gb-file">Check the observer’s file<input type="file" id="file" accept=".txt,text/plain"></label></div>
+        <button type="button" class="fg-btn small" id="r-file" hidden>The whole draw</button>
+        <label class="fg-btn small gb-file" id="observer">Check the observer’s file<input type="file" id="file" accept=".txt,text/plain"></label></div>
       <p id="whole" role="status"></p>
     </section>
   </div>

@@ -4,7 +4,7 @@ A school has 40 places and 312 applications. It draws lots, sends the letters, a
 
 With Glass Bowl, the list is sealed before the number that decides the draw exists. Afterwards each family checks its own result with its own code, and sees nobody else's. Names never leave the school's computer.
 
-[Run a draw](https://draconitic.com/glass-bowl/run/) or [look at a finished one](https://draconitic.com/glass-bowl/draw/?n=1#F3ZW67W0Z645AYAE).
+[Run a draw](https://draconitic.com/glass-bowl/run/) or [look at a finished one](https://draconitic.com/glass-bowl/draw/?n=1#F3ZW67W0Z645AYAE). A [raffle](https://draconitic.com/glass-bowl/raffle/) is simpler, because its tickets already have numbers: set how many there are, the prizes and the time, and [the winners come out](https://draconitic.com/glass-bowl/draw/?n=3) on a page that everyone can open.
 
 ## How a draw goes
 

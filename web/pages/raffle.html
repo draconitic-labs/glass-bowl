@@ -1,0 +1,55 @@
+path: raffle/
+title: Run a raffle that anyone can check | Glass Bowl
+social: Run a raffle that anyone can check
+description: Set the ticket numbers, the prizes and the time. The winning numbers come out on a page that everyone can open, and nobody can know them before.
+script: raffle.js
+---
+<main id="main" class="fg-workspace gb">
+  <div class="gb-top">
+    <p class="gb-back"><a href="/glass-bowl/">Glass Bowl</a></p>
+    <h1>Run a raffle</h1>
+    <p>The winning numbers come out at the time you set, on a page that everyone can open. Nobody can know them before, and nobody can change them.</p>
+  </div>
+
+  <div id="make">
+    <section class="gb-part">
+      <h2>Tickets and prizes</h2>
+      <div class="gb-opts gb-numbers">
+        <label><span>First number</span><input type="number" id="from" min="0" max="999999999" inputmode="numeric" value="1"></label>
+        <label><span>Last number</span><input type="number" id="to" min="0" max="999999999" inputmode="numeric" placeholder="480"></label>
+        <label><span>Prizes</span><input type="number" id="prizes" min="1" max="999999" inputmode="numeric" value="3"></label>
+        <label class="wide"><span>Numbers nobody bought</span><input type="text" id="unsold" autocomplete="off" inputmode="text" placeholder="41, 300-320"></label>
+      </div>
+      <p id="in-say" class="gb-say" role="status"></p>
+    </section>
+    <section class="gb-part">
+      <h2>When</h2>
+      <div class="gb-opts">
+        <label class="wide"><span>Name of the raffle</span><input type="text" id="title" maxlength="120" autocomplete="off" placeholder="Allotment society summer raffle"></label>
+        <label><span>Date and time of the draw</span><input type="datetime-local" id="at"></label>
+      </div>
+      <p class="gb-hint">Seal it once the last ticket is sold. After that nothing can be changed, by you or by us.</p>
+      <div class="gb-do"><button type="button" class="fg-btn primary" id="seal">Seal the tickets</button><a class="fg-btn small" href="/glass-bowl/draw/?n=3">See a finished one</a></div>
+      <p id="seal-say" class="gb-say" role="status"></p>
+    </section>
+    <section class="gb-part gb-read">
+      <h2>What it can’t show</h2>
+      <p>It can’t show who holds a ticket. Keep the stubs, and say beforehand whether the people running the raffle can win.</p>
+      <p>Anyone could seal ten raffles and point to the one they liked. So post the page before the draw.</p>
+      <p>For a giveaway, publish the entries with a number beside each one, and draw from those numbers.</p>
+      <p>Many places have rules for raffles, such as a licence or a draw held in public. Glass Bowl doesn’t know them. Check yours before you sell tickets.</p>
+    </section>
+  </div>
+
+  <section id="done" class="gb-part" hidden>
+    <p id="done-number" class="gb-tag"></p>
+    <h2 id="done-title"></h2>
+    <p><span id="done-when"></span> <b id="done-left"></b></p>
+    <dl class="gb-facts"><dt>Page of this draw</dt><dd><a id="done-link" href="/glass-bowl/draw/"></a></dd></dl>
+    <div class="gb-do"><a class="fg-btn primary" id="open" href="/glass-bowl/draw/">Open the page</a></div>
+    <h3>To post or print</h3>
+    <textarea id="notice" rows="9" aria-label="Notice"></textarea>
+    <div class="gb-do"><button type="button" class="fg-btn small" id="copy">Copy</button></div>
+    <p class="gb-hint">At the draw, show the page on a big screen. It counts down and the numbers come up by themselves.</p>
+  </section>
+</main>

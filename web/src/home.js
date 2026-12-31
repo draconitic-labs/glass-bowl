@@ -6,11 +6,12 @@ import { $, away, count, svg, ticketLine } from './view.js';
 const API = '/glass-bowl/api', still = matchMedia('(prefers-reduced-motion: reduce)');
 const DRAW = { title: 'The bowl on the front page', tickets: 'each', waiting: 'groups', groups: [{ letter: 'A', name: 'Brothers and sisters' }],
   lists: [{ name: 'Kindergarten', seats: 20, stages: [{ share: 'all', who: 'A' }, { share: 'all', who: '*' }] }] };
-const W = 960, CX = 480, CY = 176, R = 148, LINES = [398, 452], L = 24, X = W - 24;
+const W = innerWidth < 700 ? 440 : 960, CX = W / 2, CY = 176, R = 148, LINES = [398, 452], L = 24, X = W - 24;
 let slips = [], busy = false;
 
 function bowl() {
   const map = $('bowl');
+  map.setAttribute('viewBox', `0 78 ${W} 402`);
   slips = Array.from({ length: 56 }, (_, i) => ({ code: newCode(), child: 1, list: 1, groups: i < 9 ? 'A' : '', slips: 1 }));
   // Slips settle in the lower part of the bowl, a random heap.
   const spots = [];

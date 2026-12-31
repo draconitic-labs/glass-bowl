@@ -71,3 +71,9 @@ CODE CHILD LIST GROUPS SLIPS
 ```
 
 One line for each entry. With this part, `bowl-check` can go over the whole draw.
+
+## Raffles
+
+In a raffle the number on the ticket is the code, with zeros in front to make 16 digits. There is one list, named `Tickets 1 to 480` after the first and the last number, with one seat for each prize. The first prize goes to the lowest ticket, the second to the next, and so on. Numbers nobody bought have no entry.
+
+None of it is secret, so the register keeps only the first part and the page of the draw works out the rest.

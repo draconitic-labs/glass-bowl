@@ -100,6 +100,29 @@ function place(draw, random, all) {
   };
 }
 
+// ---- raffles ----
+// The code of an entry is the number on the ticket. There's nothing secret in it, so anyone can work
+// out the whole draw.
+const numbered = (n) => ({ code: String(n).padStart(16, '0'), child: 1, list: 1, groups: '', slips: 1 });
+export function raffle(title, round, prizes, from, to, unsold = new Set()) {
+  const entries = [];
+  for (let n = from; n <= to; n++) if (!unsold.has(n)) entries.push(numbered(n));
+  return { entries, draw: { title, round, tickets: 'each', waiting: 'tickets', groups: [], lists: [{ name: `Tickets ${from} to ${to}`, seats: prizes, stages: [{ share: 'all', who: '*' }] }] } };
+}
+// The numbers in a sealed raffle, or null if the draw isn't one.
+export function numbersOf({ draw, leaves }) {
+  const m = draw.lists.length === 1 && !draw.groups.length && /^Tickets (\d{1,9}) to (\d{1,9})$/.exec(draw.lists[0].name);
+  if (!m || m[2] - m[1] >= 200000) return null;
+  const sealed = new Set(leaves), out = [];
+  for (let n = +m[1]; n <= +m[2]; n++) if (sealed.has(leafOf(numbered(n)))) out.push(n);
+  return out.length === leaves.length ? out : null;
+}
+// First prize first, and then everyone else in line.
+export function drawNumbers(file, numbers, random) {
+  const entries = numbers.map(numbered), result = run(file.draw, entries, file.print, random);
+  return { entries, result, order: result.entries.slice().sort((a, b) => (a.ticket < b.ticket ? -1 : 1)).map((e) => +e.code) };
+}
+
 // ---- files ----
 // The chance of a place for each kind of entry, counted over many draws of the same list. The tickets
 // come from the browser and not from SHA-256, because thousands of draws would take too long.

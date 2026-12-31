@@ -1,6 +1,7 @@
 // The page of one draw. A family needs its code, and everything is worked out here.
-import { check, cleanCode, find, own, parse, showCode, takes, timeOf } from './bowl.js';
+import { check, cleanCode, find, numbersOf, own, parse, showCode, takes, timeOf } from './bowl.js';
 import { genuine } from './beacon.js';
+import { showRaffle } from './numbers.js';
 import { $, away, count, el, stageWords, ticketLine, when, whoWords } from './view.js';
 
 const API = '/glass-bowl/api', n = +(new URLSearchParams(location.search).get('n') || 0);
@@ -37,6 +38,8 @@ function page() {
   $('get-stamp').href = `${API}/draw/${meta.number}/sealed.txt.ots`;
   $('random').textContent = result ? result.random : 'It doesn’t exist yet.';
   $('round').textContent = `Round ${draw.round.toLocaleString('en-US')} of drand’s quicknet`;
+  const numbers = numbersOf(file);
+  if (numbers) return showRaffle(file, meta, numbers);
   $('ask-h').textContent = result ? 'Your result' : 'Are you in it?';
   if (location.hash.length > 1) { $('code').value = showCode(cleanCode(decodeURIComponent(location.hash.slice(1)))); look(); }
 }
