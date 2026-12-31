@@ -54,6 +54,26 @@ robots: noindex
         </section>
       </div>
     </div>
+    <div id="hold" hidden>
+      <div class="gb-board"><p id="h-sold" class="gb-clock"></p><ol id="h-won" class="gb-names"></ol></div>
+      <p id="h-next" role="status"></p>
+      <div class="gb-desk">
+        <section class="gb-part">
+          <h2>Your ticket</h2>
+          <form id="h-ask">
+            <div class="gb-opts"><label><span>The number on it</span><input type="text" id="h-number" inputmode="numeric" autocomplete="off" maxlength="9"></label><label class="wide"><span>The name you gave</span><input type="text" id="h-name" autocomplete="off" spellcheck="false" maxlength="200"></label></div>
+            <div class="gb-do"><button class="fg-btn primary">Look</button></div>
+          </form>
+          <div id="h-mine" class="gb-mine" role="status"></div>
+        </section>
+        <section class="gb-part">
+          <h2>What was sold</h2>
+          <p id="h-rule"></p>
+          <details id="h-none"><summary>Numbers nobody bought</summary><p id="h-unsold"></p></details>
+          <p class="gb-hint">This page doesn’t know which number was drawn. Compare the ticket with what was drawn in public, or with the lottery’s own result.</p>
+        </section>
+      </div>
+    </div>
     <div class="gb-desk" id="families">
       <section class="gb-part gb-you">
         <h2 id="ask-h">Are you in it?</h2>

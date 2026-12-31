@@ -1,0 +1,42 @@
+// Go through a sealed list of ticket holders in a real browser: node walk-holders.mjs BASE SHOTS PUPPETEER [TITLE]
+// It seals one real list on the register, with made-up names. Everything the pages send is printed.
+import { createRequire } from 'node:module';
+import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+const [, , base, shots, pp, title = 'A made-up car raffle'] = process.argv, dir = mkdtempSync(join(shots, 'held-'));
+const p = createRequire(import.meta.url)(pp), b = await p.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-first-run'] });
+const outside = new Set(), sent = [], names = ['Ada Quill', 'Ben Marsh', 'Cleo Tan', 'Hana Petrov', 'Zoë O’Neil'];
+const page = async (w = 1360, h = 900) => {
+  const t = await b.newPage(); await t.setViewport({ width: w, height: h });
+  t.on('console', (m) => ['error', 'warn'].includes(m.type()) && console.log('console:', m.text())); t.on('pageerror', (e) => console.log('ERR', e.message));
+  t.on('request', (r) => { if (!r.url().startsWith(base) && !/^(data|blob):/.test(r.url())) outside.add(r.url()); if (r.method() === 'POST') sent.push(r.postData()); if (/api/.test(r.url())) sent.push(r.url()); });
+  await (await t.createCDPSession()).send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: dir }); return t;
+};
+const text = (t, s) => t.$eval(s, (e) => e.innerText.replace(/\s+/g, ' ')), shot = async (t, n) => { await t.bringToFront(); await t.screenshot({ path: join(shots, `held-${n}.png`), fullPage: true }); }, wait = (ms) => new Promise((f) => setTimeout(f, ms));
+const wide = (t) => t.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const run = await page(); await run.goto(base + '/glass-bowl/holders/', { waitUntil: 'networkidle0' });
+await run.type('#to', '120');
+await run.$eval('#names', (e, v) => { e.value = v; e.dispatchEvent(new Event('input')); }, '1-30 Ada Quill\n31, 33-60 Ben Marsh\n61-75\tCleo Tan\n"80","Hana Petrov"\n90-118 Zoë O’Neil\n75 Ada Quill');
+console.log('twice:', await text(run, '#in-say'));
+await run.$eval('#names', (e) => { e.value = e.value.replace(/\n75 Ada Quill/, ''); e.dispatchEvent(new Event('input')); });
+console.log('list:', await text(run, '#in-say')); await run.type('#title', title); await shot(run, 'make');
+await run.click('#seal'); await run.waitForFunction(() => !document.getElementById('done').hidden, { timeout: 20000 });
+console.log(await text(run, '#done-number'), '|', await text(run, '#done-when')); console.log(await run.$eval('#notice', (e) => e.value));
+await shot(run, 'sealed'); await run.evaluate(() => document.documentElement.classList.add('gb-printing')); await run.pdf({ path: join(shots, 'held-sheet.pdf'), format: 'Letter', margin: { top: '0.7in', bottom: '0.7in', left: '0.8in', right: '0.8in' } }); await run.evaluate(() => document.documentElement.classList.remove('gb-printing'));
+const link = (await run.$eval('#notice', (e) => e.value)).match(/https:\S+/)[0].replace('https://draconitic.com', '');
+const seen = await page(390, 844); await seen.goto(base + link, { waitUntil: 'networkidle0' });
+const look = async (n, name) => { for (const [id, v] of [['#h-number', n], ['#h-name', name]]) await seen.$eval(id, (e, x) => { e.value = x; }, v); await seen.click('#h-ask button'); return text(seen, '#h-mine'); };
+console.log(await text(seen, '#h-sold'), '|', await text(seen, '#state'), '|', await text(seen, '#h-rule'), '|', await text(seen, '#sealed-at')); await seen.click('#h-none summary'); console.log(await text(seen, '#h-none'));
+console.log('own:', await look('33', ' ben  MARSH')); console.log('other:', await look('33', 'Ada Quill')); console.log('unsold:', await look('32', 'Ben Marsh')); console.log('none:', await look('121', 'Ben Marsh')); await look('90', 'zoë o’neil'); console.log('phone overflow', await wide(seen)); await shot(seen, 'phone');
+await run.bringToFront(); await run.click('#get-keep'); await wait(800); const keep = readdirSync(dir).find((f) => f.endsWith('.json'));
+const later = await page(); await later.bringToFront(); await later.goto(base + '/glass-bowl/holders/', { waitUntil: 'networkidle0' }); await (await later.$('#old')).uploadFile(join(dir, keep)); await wait(500);
+const show = async (v) => { await later.$eval('#drawn', (e, x) => { e.value = x; }, v); await later.click('#draw button'); return `${await text(later, '#won-say')} ${await text(later, '#won-names')}`; };
+console.log('drawn 32:', await show('32')); console.log('drawn 500:', await show('500')); console.log('drawn 80, 101, 7:', await show('80, 101, 7')); await shot(later, 'after');
+const said = await later.$eval('#notice', (e) => e.value), won = said.match(/https:\S+/)[0].replace('https://draconitic.com', ''); console.log(said); console.log('LINK', won);
+await later.bringToFront(); await later.click('#named'); console.log('no names:', (await later.$eval('#notice', (e) => e.value)).split('\n')[0]); const bare = (await later.$eval('#notice', (e) => e.value)).match(/https:\S+/)[0].replace('https://draconitic.com', '');
+const pub = await page(); await pub.goto(base + won, { waitUntil: 'networkidle0' }); console.log('public:', await text(pub, '#h-won'), '|', await text(pub, '#h-next')); await shot(pub, 'public');
+await pub.goto('about:blank'); await pub.goto(base + won + '&w=33+Ada+Quill&w=32+Ada+Quill&w=500+Ada+Quill', { waitUntil: 'networkidle0' }); console.log('false winners:', await text(pub, '#h-won'), '|', await text(pub, '#h-next'));
+await pub.goto('about:blank'); await pub.goto(base + bare, { waitUntil: 'networkidle0' }); console.log('bare:', await text(pub, '#h-won'), '|', await text(pub, '#h-next'));
+await pub.goto('about:blank'); await pub.goto(base + link.split('#')[0], { waitUntil: 'networkidle0' }); console.log('no key:', await text(pub, '#h-mine'), await pub.$eval('#h-ask', (e) => e.hidden));
+console.log('outside:', [...outside].join() || 'nothing', '| a name was sent:', names.some((n) => sent.some((s) => s?.toLowerCase().includes(n.toLowerCase()) || s?.includes(encodeURIComponent(n)))), '| calls:', sent.filter((s) => s.startsWith('http')).join(' '));
+await b.close();

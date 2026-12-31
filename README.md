@@ -8,6 +8,8 @@ With Glass Bowl, the list is sealed before the number that decides the draw exis
 
 For a [giveaway](https://draconitic.com/glass-bowl/giveaway/), paste the names and post the link. Anyone can type a name to see that it's in before the draw, and [the page of the result](https://draconitic.com/glass-bowl/draw/?n=4#k=NBKAK95H3C1EARC2&w=%40kit&w=%40ivo&w=%40jun_park) checks each winner that is named.
 
+A raffle that has to be drawn from its stubs, or by a state lottery's number, can [seal who holds each ticket](https://draconitic.com/glass-bowl/holders/) before the draw. Then [nobody can make up a winner after it](https://draconitic.com/glass-bowl/draw/?n=8#k=A0MKV15Z3Y86MKXX&w=44+Zo%C3%AB+O%E2%80%99Neil&w=17+Hana+Petrov).
+
 ## How a draw goes
 
 1. **Seal.** The organiser pastes the entries into a web page, sets the seats and says who goes first. The page gives every family a random code. A public register gets the rule, the time of the draw and one SHA-256 hash for each entry.

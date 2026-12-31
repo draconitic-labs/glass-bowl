@@ -2,8 +2,10 @@
 import { check, cleanCode, find, isGiveaway, numbersOf, own, parse, showCode, takes, timeOf } from './bowl.js';
 import { genuine } from './beacon.js';
 import { certificate } from './certificate.js';
+import { isHeld } from './held.js';
 import { showGiveaway } from './names.js';
 import { showRaffle } from './numbers.js';
+import { showHeld } from './ticket.js';
 import { $, away, count, el, stageWords, ticketLine, when, whoWords } from './view.js';
 
 const API = '/glass-bowl/api', n = +(new URLSearchParams(location.search).get('n') || 0);
@@ -17,6 +19,7 @@ async function open() {
     const a = await fetch(`${API}/draw/${n}`), b = await a.json();
     if (!a.ok) throw new Error(b.error);
     meta = b;
+    if (isHeld(b.sealed)) { say(''); return showHeld(b); }
     file = parse(b.sealed + (b.result || ''));
     if (file.print !== b.print) throw new Error('The sealed list doesn’t match its fingerprint.');
     page();
@@ -84,7 +87,7 @@ function look() {
 
 $('ask').addEventListener('submit', (e) => { e.preventDefault(); history.replaceState(null, '', location.pathname + location.search + '#' + cleanCode($('code').value)); look(); });
 $('pick').addEventListener('submit', (e) => { e.preventDefault(); const v = +$('number').value; if (v) location.search = '?n=' + v; });
-addEventListener('hashchange', () => file && page());
+addEventListener('hashchange', () => (file ? page() : meta.sealed && showHeld(meta)));
 $('file').addEventListener('change', async (e) => {
   const f = e.target.files[0];
   if (!f) return;

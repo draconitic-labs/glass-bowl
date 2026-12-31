@@ -82,6 +82,7 @@
 .gb-sheet table { width: 100%; margin-bottom: var(--space-sm); border-collapse: collapse; } .gb-sheet :is(th, td) { padding: 0.25rem 0.5rem 0.25rem 0; border-bottom: 1px solid #c9ced3; text-align: left; font-weight: 400; } .gb-sheet thead th { font-size: 0.8rem; }
 .gb .gb-sheet .gb-write { padding: var(--space-xs); border: 1px dashed #8a9198; } .gb .gb-sheet .gb-sign { display: flex; align-items: flex-end; height: 2.6rem; margin: 0; border-bottom: 1px solid #16181a; } .gb-sign span { font-size: 0.8rem; }
 .gb .gb-sheet .gb-small { margin: var(--space-sm) 0 0; overflow-wrap: anywhere; font: 0.7rem/1.4 var(--font-mono); } .gb-sheet .gb-small + .gb-small { margin-top: 0 !important; }
+.gb-sheet .gb-qr { display: block; width: 14rem; margin: var(--space-sm) 0; fill: #16181a; background: #fff; } .gb .gb-sheet .gb-lead { font-size: 1.2rem; font-weight: 600; }
 .gb-sheet .gb-cols { columns: 2; } .gb .gb-sheet [hidden] { display: none; }
 .gb-rules table { width: 100%; } .gb .gb-rules :is(td, th) { width: 50%; white-space: normal; vertical-align: top; } .gb .gb-wrong :is(td, th):nth-child(1) { width: 24%; } .gb .gb-wrong :is(td, th):nth-child(2) { width: 46%; } .gb .gb-wrong :is(td, th):nth-child(3) { width: 30%; }
 .gb-rules small { display: block; margin-top: var(--space-3xs); color: var(--color-muted); font-size: var(--text-sm); }
@@ -99,10 +100,10 @@
 #r-won li { display: grid; justify-items: center; animation: gb-out 0.6s var(--ease-out, ease-out); } #r-won span { color: var(--color-muted); font-size: var(--text-lead); }
 #r-won b { color: var(--in); font: 600 clamp(2.4rem, 8vw, 6rem)/1.1 var(--font-body); }
 #r-won:has(li:nth-child(13)) b { font-size: clamp(1.6rem, 4vw, 2.6rem); }
-#r-next, #g-next { min-height: 1.6em; margin-top: var(--space-sm); } #r-number { width: 9rem; }
+#r-next, #g-next, #h-next { min-height: 1.6em; margin-top: var(--space-sm); } #r-number { width: 9rem; }
 
 /* a giveaway */
-#names { height: 13rem; } #winners { width: 8rem; } .gb #g-name { flex: 1 1 14rem; max-width: 24rem; }
+#names { height: 13rem; } #drawn { flex: 1 1 10rem; max-width: 18rem; } #h-number { width: 9rem; } #h-none summary { cursor: pointer; color: var(--color-ink-2); } #h-none p { margin-top: var(--space-xs); } #winners { width: 8rem; } .gb #g-name { flex: 1 1 14rem; max-width: 24rem; }
 .gb-names { display: grid; justify-items: center; gap: var(--space-md); max-width: 100%; margin: 0; padding: 0; list-style: none; } .gb-names:empty { display: none; }
 .gb-names li { display: grid; justify-items: center; max-width: 100%; animation: gb-out 0.6s var(--ease-out, ease-out); } .gb-names span { color: var(--color-muted); }
 .gb-names b { max-width: 100%; color: var(--in); font: 600 clamp(1.6rem, 5vw, 3.4rem)/1.15 var(--font-body); overflow-wrap: anywhere; text-align: center; } .gb-names b.bad { color: var(--color-error); }

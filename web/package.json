@@ -2,7 +2,16 @@
   "name": "glass-bowl",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "test": "node --test" },
-  "devDependencies": { "esbuild": "^0.25.0" },
-  "dependencies": { "@noble/curves": "^2.0.0", "@noble/hashes": "^2.0.0" }
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.0.0",
+    "@noble/hashes": "^2.0.0"
+  }
 }

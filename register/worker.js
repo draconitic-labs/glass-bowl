@@ -15,6 +15,7 @@ const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join(''
 // The sealed text has a fixed layout, so nothing else can be stored here.
 function read(text) {
   const L = text.split('\n');
+  if (L[0] === 'glass-bowl-holders 1') return holders(L);
   if (L[0] !== 'glass-bowl 1' || L.at(-1) !== '') return null;
   const at = L.findIndex((l) => l.startsWith('entries '));
   if (at < 0 || at > 1200) return null;
@@ -25,6 +26,15 @@ function read(text) {
   for (let i = 0; i < n; i++) if (!/^[0-9a-f]{64}$/.test(leaves[i]) || (i && leaves[i] <= leaves[i - 1])) return null;
   const round = L.filter((l) => l.startsWith('round '));
   return round.length === 1 ? { n, round: +round[0].slice(6), lists: L.slice(1, at).filter((l) => l.startsWith('list ')).length } : null;
+}
+
+// Who holds each number of a raffle that is drawn elsewhere: a hash for each number, or a dash.
+function holders(L) {
+  const round = /^round (\d{1,12})$/.exec(L[2]), m = /^numbers (\d{1,9}) (\d{1,9})$/.exec(L[3]), lines = L.slice(4, -1);
+  if (L.at(-1) !== '' || !/^title .{0,120}$/.test(L[1]) || /https?:|www\./i.test(L[1]) || !round || !m || lines.length !== m[2] - m[1] + 1) return null;
+  if (!lines.every((l) => l === '-' || /^[0-9a-f]{64}$/.test(l))) return null;
+  const sold = lines.filter((l) => l !== '-').length;
+  return sold ? { n: sold, all: lines.length, round: +round[1], lists: 0 } : null;
 }
 
 async function beacon(round) {
@@ -84,7 +94,7 @@ export default {
       if (+(req.headers.get('content-length') || 0) > 1.6e6) return no(`The register takes up to ${MOST.toLocaleString('en-US')} entries.`, 413);
       const text = await req.text(), r = read(text);
       if (!r) return no('This isn’t a sealed list.');
-      if (r.n > MOST) return no(`The register takes up to ${MOST.toLocaleString('en-US')} entries.`, 413);
+      if ((r.all || r.n) > MOST) return no(`The register takes up to ${MOST.toLocaleString('en-US')} entries.`, 413);
       const wait = timeOf(r.round) - Date.now();
       if (wait < SOON) return no('The draw has to be at least two minutes away.');
       if (wait > LATE) return no('The draw has to be within three years.');
@@ -102,7 +112,9 @@ export default {
       const d = await env.DB.prepare('SELECT * FROM draws WHERE n = ?').bind(+m[1]).first();
       if (!d || typeof key !== 'string' || hex(await bytes(key)) !== d.key) return no('That key doesn’t belong to this draw.', 403);
       if (d.result) return d.result === result ? json({ number: d.n, at: d.result_at }) : no('This draw already has its result.', 409);
-      const { lists } = read(d.sealed), L = typeof result === 'string' && result.length < 1.6e6 ? result.split('\n') : [];
+      const { lists } = read(d.sealed);
+      if (!lists) return no('This raffle is drawn somewhere else.');
+      const L = typeof result === 'string' && result.length < 1.6e6 ? result.split('\n') : [];
       const shape = L.length === 4 + 3 * lists && L[0] === 'result' && L.at(-1) === '' && /^random [0-9a-f]{64}$/.test(L[1]) && /^signature [0-9a-f]{96}$/.test(L[2])
         && L.slice(3, -1).every((l, i) => [/^cuts \d+( (all|none|[0-9a-f]{64}))*$/, /^offers \d+ \d+$/, /^waiting \d+( [0-9a-f]{64})*$/][i % 3].test(l) && +l.split(' ')[1] === 1 + Math.floor(i / 3));
       if (!shape) return no('This isn’t a result.');

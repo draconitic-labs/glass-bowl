@@ -91,3 +91,29 @@ Take the SHA-256 of that line without a line feed. Each of the first 16 bytes gi
 `NAME` is in Unicode's NFKC form and in lower case, without invisible format characters (category Cf), with each run of spaces as one space, none at the ends, and no `@` at the start. `CHILD` is always 1. `SLIPS` is how many times the name entered.
 
 The page of the draw reads the key from its own address, after the `#`: `#k=KEY`. Each winner's name can follow as `&w=NAME`. A browser never sends that part, and the page checks each name against the sealed list.
+
+## Ticket holders
+
+A raffle that is drawn some other way, from stubs or by a state lottery's number, can still seal who holds each ticket. That is a file of its own kind, and it has no result:
+
+```
+glass-bowl-holders 1
+title Parish car raffle
+round 35312345
+numbers 1 480
+<480 lines, one for each number, in order>
+```
+
+`round` gives the time set for the draw, counted as above. Its number isn't used. A number that nobody bought has a `-`. Every other line is the SHA-256 of
+
+```
+holder KEY NUMBER NAME
+```
+
+`KEY` is written like a code, and there is one for the whole list. `NAME` is in Unicode's NFKD form and in lower case, with everything taken out but letters (categories L) and numbers (categories N). Each number has one line, so it can't have two holders. To check that number 44 of list 8 belongs to Zoë O'Neil, compare its line with
+
+```console
+$ printf 'holder A0MKV15Z3Y86MKXX 44 zoeoneil' | sha256sum
+```
+
+The page of the list reads the key and the winners from its own address: `#k=KEY&w=44 Zoë O’Neil`. A `w` with only a number is a ticket whose holder isn't named.

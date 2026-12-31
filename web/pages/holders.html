@@ -1,0 +1,81 @@
+path: holders/
+title: Seal who holds each raffle ticket | Glass Bowl
+social: Seal who holds each raffle ticket
+description: For raffles drawn from stubs or by a state lottery number. The list of ticket holders is sealed before the draw, so nobody can make up a winner after it.
+script: holders.js
+---
+<main id="main" class="fg-workspace gb">
+  <div class="gb-top">
+    <p class="gb-back"><a href="/glass-bowl/">Glass Bowl</a></p>
+    <h1>Seal who holds each ticket</h1>
+    <p>For a raffle drawn from stubs, or by a state lottery number. The list of holders is sealed before the draw, so nobody can make up a winner after it.</p>
+  </div>
+
+  <div id="make">
+    <section class="gb-part">
+      <h2>Tickets</h2>
+      <div class="gb-opts gb-numbers">
+        <label><span>First number</span><input type="number" id="from" min="0" max="999999999" inputmode="numeric" value="1"></label>
+        <label><span>Last number</span><input type="number" id="to" min="0" max="999999999" inputmode="numeric" placeholder="480"></label>
+      </div>
+      <label for="names">Who has which, one buyer on each line, or two columns from a spreadsheet. The names stay on this device.</label>
+      <textarea id="names" spellcheck="false" autocomplete="off" placeholder="1 Ada Quill&#10;2-6 Ben Marsh&#10;7, 12 Cleo Tan"></textarea>
+      <p id="in-say" class="gb-say" role="status"></p>
+    </section>
+    <section class="gb-part">
+      <h2>When</h2>
+      <div class="gb-opts">
+        <label class="wide"><span>Name of the raffle</span><input type="text" id="title" maxlength="120" autocomplete="off" placeholder="Parish car raffle"></label>
+        <label><span>Date and time of the draw</span><input type="datetime-local" id="at"></label>
+      </div>
+      <p class="gb-hint">Seal it once the last ticket is sold. After that nothing can be changed, by you or by us.</p>
+      <div class="gb-do"><button type="button" class="fg-btn primary" id="seal">Seal the list</button><a class="fg-btn small" href="/glass-bowl/draw/?n=8#k=A0MKV15Z3Y86MKXX&amp;w=44+Zo%C3%AB+O%E2%80%99Neil&amp;w=17+Hana+Petrov">See a finished one</a><label class="fg-btn small gb-file">Open a sealed one<input type="file" id="old" accept=".json,application/json"></label></div>
+      <p id="seal-say" class="gb-say" role="status"></p>
+    </section>
+    <section class="gb-part gb-read">
+      <h2>What people can check</h2>
+      <p>Before the draw, a buyer enters a ticket’s number and a name, and sees that they go together on the sealed list. Afterwards the page checks each winner you name. A number that nobody bought is marked, so it can’t turn into a winner.</p>
+      <p>The number of tickets sold is public. Anyone can set it against the money that came in.</p>
+    </section>
+    <section class="gb-part gb-read">
+      <h2>What it can’t show</h2>
+      <p>It doesn’t know how the number was drawn, or whether that was fair. For that, draw in front of people, or use a state lottery’s number.</p>
+      <p>It can’t tell whether a name is a real person, or whether every buyer was put on the list. Buyers can look themselves up, so give them time.</p>
+      <p>Someone could seal two lists and show the one that suits them. Put the sheet up before the draw, with the number of the list on it.</p>
+      <p>Whoever has the link can try a number and a name together. It never lists the names.</p>
+    </section>
+    <section class="gb-part gb-read">
+      <h2>Your own rules</h2>
+      <p>This leaves the draw as it is, so it can go beside whatever way your rules ask for. In Pennsylvania, for one, a raffle ticket’s stub has the buyer’s name on it and <a href="https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/061/chapter901/s901.743.html&amp;d=reduce">goes into the container that the winners are drawn from</a>. The names on the stubs are the list to seal. What you may do with buyers’ names is for your rules to say.</p>
+      <p>If you’re free to choose how to draw, <a href="/glass-bowl/raffle/">let a public number pick the tickets</a>.</p>
+    </section>
+  </div>
+
+  <section id="done" class="gb-part" hidden>
+    <p id="done-number" class="gb-tag"></p>
+    <h2 id="done-title"></h2>
+    <p id="done-when"></p>
+    <div class="gb-keep"><p><b>Save the private file now.</b> It has the names, and you need it to show the winners. Nobody else has a copy, and that includes us.</p><div class="gb-do"><button type="button" class="fg-btn primary" id="get-keep">Save the private file</button></div></div>
+    <div class="gb-desk">
+      <section class="gb-part">
+        <h2 id="post-h">To send before the draw</h2>
+        <textarea id="notice" rows="9" aria-label="What to send"></textarea>
+        <div class="gb-do"><button type="button" class="fg-btn small" id="copy">Copy</button><label id="named-label" hidden><input type="checkbox" id="named" checked> With the winners’ names</label></div>
+      </section>
+      <section class="gb-part">
+        <h2>After the draw</h2>
+        <form id="draw">
+          <label for="drawn">The winning numbers, first prize first</label>
+          <div class="gb-do"><input type="text" id="drawn" autocomplete="off" placeholder="214, 77"><button class="fg-btn primary">Show who has them</button></div>
+        </form>
+        <p id="won-say" class="gb-say" role="status"></p>
+        <ol id="won-names" class="gb-lists"></ol>
+      </section>
+    </div>
+  </section>
+  <section id="cert" class="gb-part" hidden>
+    <h2>A sheet to put up before the draw</h2>
+    <div class="gb-do"><button type="button" class="fg-btn primary" id="cert-print">Print it</button><a class="fg-btn small" id="open" href="/glass-bowl/draw/">Open the page</a></div>
+    <div id="cert-sheet" class="gb-sheet"></div>
+  </section>
+</main>
