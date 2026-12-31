@@ -2,6 +2,13 @@
 import { timeOf } from './bowl.js';
 import { $, away, count, el, stageWords, when } from './view.js';
 
+// The words a state's rule asks for, or uses to say who may watch.
+const SAY = {
+  any: 'I have no child or relative in this draw and nothing to gain from its result. I certify that the process was fair and that the selection was random.',
+  ma: 'I am a neutral party. I have no child or relative in this lottery, and I don’t work for the school. I certify that the process is fair and that selection is random (603 CMR 1.05(9)).',
+  ny: 'I was the impartial observer of this lottery. I am not a board member or employee of the school, or a parent, person in parental relationship, grandparent, sibling, aunt, uncle or first cousin of any applicant to the school or of any pupil enrolled in the school (8 NYCRR 119.5(c)(1)). The selection was random and followed the rule above.',
+};
+
 export function certificate(file, meta) {
   const { draw, result, print, leaves } = file, t = timeOf(draw.round);
   const n = (k) => result.lists[k].offers + result.lists[k].waiting.length;
@@ -24,9 +31,10 @@ export function certificate(file, meta) {
       el('tbody', {}, ...draw.lists.map((l, k) => el('tr', {}, ...[l.name, l.seats, n(k), result.lists[k].offers, result.lists[k].waiting.length].map((x) => el('td', {}, typeof x === 'number' ? x.toLocaleString('en-US') : x)))))),
     el('p', {}, 'Not checked: whether each entry was put on the right list and in the right groups, and whether any was left out.'),
     el('h3', {}, 'Statement'),
-    el('p', { className: 'gb-write', contentEditable: 'true', ariaLabel: 'Statement, which you can change' }, 'I have no child or relative in this draw and nothing to gain from its result. I certify that the process was fair and that the selection was random.'),
+    el('p', { className: 'gb-write', id: 'cert-say', contentEditable: 'true', ariaLabel: 'Statement, which you can change' }, SAY[$('cert-for').value]),
     line('Name'), line('Organisation'), line('Signature and date'),
     el('p', { className: 'gb-small' }, `Fingerprint of the sealed list: ${print}`), el('p', { className: 'gb-small' }, `Random number: ${result.random}`));
   $('cert').hidden = false;
 }
+$('cert-for').addEventListener('change', (e) => { $('cert-say').textContent = SAY[e.target.value]; });
 $('cert-print').addEventListener('click', () => { document.documentElement.classList.add('gb-printing'); print(); document.documentElement.classList.remove('gb-printing'); });
