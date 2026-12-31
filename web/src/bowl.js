@@ -66,7 +66,9 @@ const below = (ticket, cut) => ticket < bound(cut);
 
 export function run(draw, entries, print, random) {
   const shared = draw.tickets === 'family';
-  const all = entries.map((e) => ({ ...e, leaf: leafOf(e), ticket: ticketOf(print, random, shared, e), stage: null }));
+  return place(draw, random, entries.map((e) => ({ ...e, leaf: leafOf(e), ticket: ticketOf(print, random, shared, e), stage: null })));
+}
+function place(draw, random, all) {
   const inn = new Set();
   const lists = draw.lists.map((l, k) => {
     const mine = all.filter((e) => e.list === k + 1).sort((a, b) => (a.ticket < b.ticket ? -1 : a.ticket > b.ticket ? 1 : a.leaf < b.leaf ? -1 : 1));
@@ -99,6 +101,29 @@ export function run(draw, entries, print, random) {
 }
 
 // ---- files ----
+// The chance of a place for each kind of entry, counted over many draws of the same list. The tickets
+// come from the browser and not from SHA-256, because thousands of draws would take too long.
+export function chances(draw, entries, times) {
+  const shared = draw.tickets === 'family', kinds = new Map();
+  const all = entries.map((e, i) => {
+    const key = `${e.list} ${letters(e.groups)}`, kind = kinds.get(key) || { list: e.list, groups: letters(e.groups).replace('-', ''), n: 0, won: 0 };
+    kinds.set(key, kind); kind.n++;
+    return { ...e, leaf: String(i), kind };
+  });
+  for (let t = 0; t < times; t++) {
+    const dealt = new Map();
+    const slip = (k) => { let x = dealt.get(k); if (x === undefined) dealt.set(k, x = Math.random() + 1e-12); return x; };
+    for (const e of all) {
+      e.stage = null; e.ticket = 2;
+      for (let j = 1; j <= (e.slips || 1); j++) e.ticket = Math.min(e.ticket, slip(`${e.code} ${shared ? 0 : e.child} ${j}`));
+    }
+    place(draw, null, all);
+    for (const e of all) if (e.stage !== null) e.kind.won++;
+  }
+  return [...kinds.values()].map((k) => ({ ...k, chance: k.won / k.n / times }))
+    .sort((a, b) => a.list - b.list || b.groups.length - a.groups.length || (a.groups < b.groups ? -1 : 1));
+}
+
 export function resultText(result, signature) {
   const out = ['result', `random ${result.random}`, `signature ${signature || '-'}`];
   result.lists.forEach((l, k) => out.push(`cuts ${k + 1} ${l.cuts.join(' ')}`, `offers ${k + 1} ${l.offers}`,

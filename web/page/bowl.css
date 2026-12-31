@@ -48,7 +48,7 @@
 
 /* running a draw */
 #text { height: 13rem; white-space: pre; overflow: auto; font-size: var(--text-sm); }
-.gb-table { max-width: 100%; overflow-x: auto; } .gb-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gb-table { max-width: 100%; margin-bottom: var(--space-sm); overflow-x: auto; } .gb-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .gb-table th, .gb-table td { padding: var(--space-xs) var(--space-lg) var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); text-align: left; font-weight: 400; color: var(--color-ink); white-space: nowrap; }
 .gb-table thead th { color: var(--color-muted); font-size: var(--text-sm); vertical-align: bottom; } .gb-table th span { display: block; margin-bottom: var(--space-2xs); }
 .gb-say { min-height: 1.6em; margin-top: var(--space-sm) !important; } .gb-hint { max-width: 68ch; font-size: var(--text-sm); }

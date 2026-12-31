@@ -1,5 +1,5 @@
 // Running a draw. The names stay in this page: only hashes, the rule and a title are sent.
-import { hash, leafOf, newCode, openText, parse, resultText, roundAt, run, seal, showCode, timeOf } from './bowl.js';
+import { chances, hash, leafOf, newCode, openText, parse, resultText, roundAt, run, seal, showCode, timeOf } from './bowl.js';
 import { genuine } from './beacon.js';
 import { $, away, count, el, fileName, save, stageWords, ticketLine, when } from './view.js';
 
@@ -152,8 +152,21 @@ async function practice() {
     if (!a.ok) throw new Error(b.error || 'The number couldn’t be fetched.');
     const r = run(draw, entries, hash(seal(draw, entries)), b.randomness);
     show($('practice-out'), draw, r, true);
+    $('practice-out').firstChild.after(odds(draw, entries));
   } catch (e) { say('rule-say', e.message, true); }
   $('practice').disabled = false;
+}
+// What each kind of entry can expect from these steps, before anybody is told about them.
+function odds(draw, entries) {
+  const times = Math.max(100, Math.min(4000, Math.round(1.2e6 / entries.length))), rows = chances(draw, entries, times);
+  const pc = (x) => (x >= 0.9995 ? '100%' : `${(x * 100).toFixed(x < 0.1 ? 1 : 0)}%`);
+  const name = (g) => [...g].map((c) => draw.groups.find((x) => x.letter === c)?.name || c).join(' and ') || 'No group';
+  return el('section', {}, el('h3', {}, 'Chance of a place'),
+    el('div', { className: 'gb-table', tabIndex: 0, ariaLabel: 'Chance of a place' }, el('table', {},
+      el('thead', {}, el('tr', {}, ...['List', 'Groups', 'Entries', 'With these steps', 'If all were equal'].map((t) => el('th', { scope: 'col' }, t)))),
+      el('tbody', {}, ...rows.slice(0, 200).map((r) => el('tr', {}, el('td', {}, draw.lists[r.list - 1].name), el('td', {}, name(r.groups)), el('td', {}, r.n.toLocaleString('en-US')), el('td', {}, el('b', {}, pc(r.chance))),
+        el('td', {}, pc(Math.min(1, draw.lists[r.list - 1].seats / entries.filter((e) => e.list === r.list).length)))))))),
+    el('p', { className: 'gb-hint' }, `Counted over ${times.toLocaleString('en-US')} practice draws.${draw.lists.some((l) => l.stages.some((s) => s.share !== 'all')) ? ' If a group with a share of the seats does hardly better than the rest, put everyone’s step before its share.' : ''}`));
 }
 const plain = ({ code, child, list, groups, slips }) => ({ code, child, list, groups, slips });
 
