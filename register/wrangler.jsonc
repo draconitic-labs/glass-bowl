@@ -1,0 +1,8 @@
+{
+  "name": "glass-bowl",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [{ "binding": "DB", "database_name": "glass-bowl", "database_id": "31e027b5-7b10-4884-90e8-8a711954e166" }],
+  "observability": { "enabled": false }
+}

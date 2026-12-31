@@ -1,0 +1,88 @@
+path: run/
+title: Run a draw | Glass Bowl
+description: Paste the entries, set the seats and the steps, seal the list and draw. Names stay on your computer.
+script: run.js
+---
+<main id="main" class="fg-workspace gb">
+  <div class="gb-top">
+    <p class="gb-back"><a href="/glass-bowl/">Glass Bowl</a></p>
+    <h1>Run a draw</h1>
+    <p>Names stay on this computer. Only fingerprints of random codes are sent, with the title, the lists and the steps.</p>
+  </div>
+
+  <section id="who" class="gb-part">
+    <h2>Who’s in it</h2>
+    <p>One line for each entry, with a heading above every column. For a school, add the grade, the family and a column for each group that comes first.</p>
+    <textarea id="text" spellcheck="false" autocomplete="off" wrap="off" aria-label="Entries, pasted from a spreadsheet" placeholder="Paste from a spreadsheet"></textarea>
+    <div class="gb-do">
+      <label class="fg-btn small gb-file">Open a CSV file<input type="file" id="file" accept=".csv,.tsv,.txt,text/*"></label>
+      <button type="button" class="fg-btn small" id="sample">Try it with a made-up school</button>
+    </div>
+    <div id="columns" class="gb-table" tabindex="0" aria-label="What each column is"></div>
+    <p id="in-say" class="gb-say" role="status"></p>
+  </section>
+
+  <section id="rule" class="gb-part" hidden>
+    <h2>Seats and steps</h2>
+    <div id="seats" class="gb-seats"></div>
+    <p class="gb-hint">Each list goes through these steps in order. Lower tickets go first.</p>
+    <ol id="steps" class="gb-steps"></ol>
+    <div class="gb-do"><button type="button" class="fg-btn small" id="add-step">Add a step</button></div>
+    <div class="gb-opts">
+      <label><span>Brothers and sisters</span><select id="tickets"><option value="family">share one ticket</option><option value="each">have a ticket each</option></select></label>
+      <label><span>The waiting list goes</span><select id="waiting"><option value="groups">by step, then by ticket</option><option value="tickets">by ticket only</option></select></label>
+    </div>
+    <p class="gb-hint">With one ticket, twins on the same list get in together, even if that takes one seat more.</p>
+    <div class="gb-do"><button type="button" class="fg-btn small" id="practice">Practise with an old number</button></div>
+    <p id="rule-say" class="gb-say" role="status"></p>
+    <div id="practice-out" class="gb-results" hidden></div>
+  </section>
+
+  <section id="time" class="gb-part" hidden>
+    <h2>When</h2>
+    <div class="gb-opts">
+      <label class="wide"><span>Name of the draw</span><input type="text" id="title" maxlength="120" autocomplete="off" placeholder="Riverside School, autumn 2027"></label>
+      <label><span>Date and time of the draw</span><input type="datetime-local" id="at"></label>
+    </div>
+    <p class="gb-hint">Families will see this name and the names of the lists and groups. Leave out anything about a child.</p>
+    <p class="gb-hint">Leave a few days, so that every family can see its own entry and tell you if something is wrong. After sealing, nothing can be changed, by you or by us.</p>
+    <div class="gb-do"><button type="button" class="fg-btn primary" id="seal">Seal the list</button></div>
+    <p id="seal-say" class="gb-say" role="status"></p>
+  </section>
+
+  <section id="done" class="gb-part" hidden>
+    <p id="done-number" class="gb-tag"></p>
+    <h2 id="done-title"></h2>
+    <p><span id="done-when"></span> <b id="done-left"></b></p>
+    <div id="keep-note" class="gb-keep"><p><b>Save your private file before you close this page.</b> It holds the names and their codes, and the draw can’t be finished without it. Nobody else has a copy.</p></div>
+    <div class="gb-do">
+      <button type="button" class="fg-btn primary" id="get-keep">Save the private file</button>
+      <button type="button" class="fg-btn small" id="get-codes">Codes and links for your letters (CSV)</button>
+      <button type="button" class="fg-btn small" id="get-sealed">The sealed list</button>
+    </div>
+    <div id="before">
+      <h3>For your letter or your website</h3>
+      <textarea id="notice" rows="9" aria-label="Notice for families"></textarea>
+      <div class="gb-do"><button type="button" class="fg-btn small" id="copy">Copy</button></div>
+      <p class="gb-hint">Send the codes before the draw. Afterwards, nobody can tell that this was the only list.</p>
+      <p class="gb-hint">If a family loses its code, look it up in your private file or in the CSV.</p>
+    </div>
+    <dl class="gb-facts"><dt>Page of this draw</dt><dd><a id="done-link" href="/glass-bowl/draw/"></a></dd><dt>Fingerprint</dt><dd id="done-print"></dd></dl>
+    <div class="gb-do"><button type="button" class="fg-btn primary" id="draw" disabled>Draw</button></div>
+    <p id="draw-say" class="gb-say" role="status"></p>
+    <div id="after" hidden>
+      <div class="gb-do">
+        <button type="button" class="fg-btn primary" id="get-results">Results with names (CSV)</button>
+        <button type="button" class="fg-btn small" id="get-open">File for your observer</button>
+      </div>
+      <p class="gb-hint">The observer’s file has every code, group and ticket and no names. With it, anyone you give it to can check the whole draw.</p>
+      <div id="results" class="gb-results"></div>
+    </div>
+  </section>
+
+  <section id="open-old" class="gb-part">
+    <h2>Already sealed?</h2>
+    <div class="gb-do"><label class="fg-btn small gb-file">Open your private file<input type="file" id="old" accept=".json,application/json"></label></div>
+    <p id="old-say" class="gb-say" role="status"></p>
+  </section>
+</main>

@@ -1,0 +1,45 @@
+path: draw/
+title: Check a draw | Glass Bowl
+description: Enter your code to see your own entry before the draw and your own result after it.
+script: draw.js
+robots: noindex
+---
+<main id="main" class="fg-workspace gb">
+  <form id="pick" class="gb-part">
+    <h1>Check a draw</h1>
+    <label for="number">Number of the draw</label>
+    <div class="gb-do"><input type="text" id="number" inputmode="numeric" autocomplete="off" maxlength="9"><button class="fg-btn primary">Open</button></div>
+  </form>
+  <p id="say" class="gb-say" role="status"></p>
+  <div id="draw" hidden>
+    <div class="gb-top">
+      <h1 id="name"></h1>
+      <p id="state"></p>
+    </div>
+    <div class="gb-desk">
+      <section class="gb-part gb-you">
+        <h2 id="ask-h">Are you in it?</h2>
+        <form id="ask">
+          <label for="code">The code from your letter</label>
+          <div class="gb-do"><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="0000-0000-0000-0000"><button class="fg-btn primary">Look</button></div>
+        </form>
+        <div id="mine" class="gb-mine" role="status"></div>
+        <p class="gb-hint">Lost your code? Ask whoever runs the draw. Only they know which code is whose.</p>
+      </section>
+      <section class="gb-part">
+        <h2>The rule</h2>
+        <ul id="lists" class="gb-lists"></ul>
+        <ol id="steps" class="gb-words"></ol>
+        <p id="ties" class="gb-hint"></p>
+      </section>
+    </div>
+    <section class="gb-part">
+      <h2>What was sealed</h2>
+      <p id="sealed-at"></p>
+      <dl class="gb-facts"><dt>Fingerprint of the list</dt><dd id="print"></dd><dt>The number</dt><dd id="random"></dd><dt>Where it comes from</dt><dd id="round"></dd></dl>
+      <div class="gb-do"><a class="fg-btn small" id="get-sealed" href="/glass-bowl/">The sealed list</a><a class="fg-btn small" id="get-stamp" href="/glass-bowl/">Its timestamp</a>
+        <label class="fg-btn small gb-file">Check the observer’s file<input type="file" id="file" accept=".txt,text/plain"></label></div>
+      <p id="whole" role="status"></p>
+    </section>
+  </div>
+</main>

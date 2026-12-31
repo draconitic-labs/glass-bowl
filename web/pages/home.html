@@ -1,0 +1,70 @@
+path:
+title: Glass Bowl: a draw that anyone can check | Draconitic
+social: A draw that anyone can check
+description: For school lotteries, raffles and waiting lists. The list is sealed before the numbers exist, and every family can check its own result without seeing anyone else’s.
+script: home.js
+---
+<main id="main" class="fg-workspace gb">
+  <div class="gb-hero">
+    <div class="gb-top">
+      <h1>A draw that anyone can check</h1>
+      <p>The list is sealed before the numbers exist. Afterwards every family checks its own result with its own code, and sees nobody else’s.</p>
+      <div class="gb-do"><a class="fg-btn primary" href="/glass-bowl/run/">Run a draw</a><a class="fg-btn small" href="/glass-bowl/draw/?n=1#F3ZW67W0Z645AYAE">See a finished one</a></div>
+      <form id="ask" class="gb-ask">
+        <label for="number">Got a letter with a draw number?</label>
+        <div class="gb-do"><input type="text" id="number" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="Number"><button class="fg-btn small">Look it up</button></div>
+      </form>
+    </div>
+    <section class="gb-stage" aria-label="A draw with 56 slips for 20 seats">
+      <svg id="bowl" viewBox="0 78 960 402" role="img" aria-labelledby="say"></svg>
+      <div class="gb-under"><p id="say" role="status">56 names, 20 seats. Brothers and sisters go first.</p><button type="button" class="fg-btn primary" id="go">Draw</button></div>
+      <dl class="gb-facts"><dt>Sealed list</dt><dd id="fact-print">Not sealed yet.</dd><dt>The number</dt><dd id="fact-number">It doesn’t exist yet.</dd></dl>
+    </section>
+  </div>
+
+  <section class="gb-three">
+    <div><h2>Seal</h2><p>You paste the entries, set the seats and say who goes first. Names stay on your computer. Every family gets a random code, and a public register gets the rule, the time of the draw and one fingerprint for each entry.</p></div>
+    <div><h2>Wait</h2><p>The number comes from <a href="https://docs.drand.love/about/">drand</a>, a network run by many organisations. It takes most of them together to make a number, and there is a new one every three seconds. Nobody can know the one for Tuesday at ten until Tuesday at ten.</p></div>
+    <div><h2>Check</h2><p>The code and the number together give each family a ticket. At every step that is for you, a mark is published. If your ticket is below it, you’re in, and your own phone can work that out.</p></div>
+  </section>
+
+  <section class="gb-part gb-read">
+    <h2>What the check shows, and what it can’t</h2>
+    <p>One pass over the entries is enough to know that every place went where the written rule puts it. That is <a href="https://github.com/draconitic-labs/glass-bowl/blob/main/lean/GlassBowl.lean">proved in Lean 4</a>. So are these: two families whose children are in the same groups have the same chance, the order of the list makes no difference, and nobody with a higher ticket goes ahead of you at a step that was for you both.</p>
+    <p>All of that is about what happens after the list is sealed. It can’t tell whether a child was put in the right group, or was left off the list. Families can. With its code, a family sees its own entry before the draw: the list, the groups, or that it isn’t there. The number of entries is public too, so it can be compared with the number of applications.</p>
+    <p>The codes have to go out before the draw. Someone could seal ten lists and show you the one that came out the way they like, so a list that you first hear of afterwards shows nothing.</p>
+    <p>If a family loses its code, whoever runs the draw can look it up in their private file. Nobody else can, and that includes us.</p>
+  </section>
+
+  <section class="gb-part">
+    <h2>Three steps in Toronto</h2>
+    <div class="gb-read">
+      <p>In 2023 Toronto’s school board gave out places in its elementary alternative schools in three steps: first to Indigenous applicants and to brothers and sisters, then a quarter of the seats left to underrepresented groups, then the rest by lot among everyone still waiting. <a href="https://www.tdsb.on.ca/Elementary-Alternative-School-Application-Process-FAQ">The board explains</a> that at step three “all remaining applicants should have been merged together to form a pool for computerized random selection but this did not happen.” The offers had already gone out when it was found. The board added 98 seats, and then 34 more.</p>
+      <p>Here is that rule with made-up children, both ways.</p>
+    </div>
+    <div class="gb-do" role="group" aria-label="Step three"><button type="button" class="fg-btn small" id="merged" aria-pressed="true">Merged, as written</button><button type="button" class="fg-btn small" id="apart" aria-pressed="false">Not merged</button></div>
+    <div id="three"></div>
+    <p id="three-say" class="gb-say" role="status"></p>
+  </section>
+
+  <section class="gb-part gb-read">
+    <h2>Three weeks without a double in Washington</h2>
+    <p>From March 31 to April 21, 2026, the machines for three of the DC Lottery’s games couldn’t draw the same digit twice. A coding error had come in while they were being recertified. <a href="https://dclottery.com/about-us/newsroom/dc-lotterys-dc-3-dc-4-and-dc-5-drawings-issue-rectified">The lottery found it, explained it and gave players coupons and free plays.</a></p>
+    <p>The <a href="https://dclottery.com/winning-numbers/past-draw-numbers">winning numbers</a> were public the whole time. This is how likely it was, in a fair game, that no daytime draw since March 31 had a repeated digit:</p>
+    <div class="gb-table" tabindex="0" aria-label="Chance of no repeated digit"><table><thead><tr><th scope="col">After the evening of</th><th scope="col">Draws</th><th scope="col">Chance</th></tr></thead><tbody>
+      <tr><td>March 31</td><td>6</td><td>1 in 83</td></tr>
+      <tr><td>April 1</td><td>12</td><td>1 in 6,896</td></tr>
+      <tr><td>April 2</td><td>18</td><td>1 in 572,705</td></tr>
+      <tr><td>April 3</td><td>24</td><td>1 in 47,559,956</td></tr>
+    </tbody></table></div>
+    <p>By April 21 it was 132 draws. In the rest of January to June, the rarest run without a repeat was a 1 in 757 event. So three days of public numbers were enough, for anyone who was counting.</p>
+  </section>
+
+  <section class="gb-part gb-read">
+    <h2>What it costs</h2>
+    <p>Draws of up to 20,000 entries are free, for schools, raffles, housing lists, camp places or anything else. The number and the page of a draw stay up afterwards.</p>
+    <p><b>Your policy, written as steps: $250.</b> Send the admission policy you publish. You get it back as steps that run here, a list of every sentence that can be read in two ways, with what each reading would change, and a practice draw. Write to <a href="mailto:support@draconitic.com?subject=Glass%20Bowl%3A%20our%20policy%20as%20steps">support@draconitic.com</a>.</p>
+    <p>Some draws have rules of their own, such as raffles that need a licence, or school lotteries that have to be held in public. Glass Bowl doesn’t know them. Check yours before you seal.</p>
+    <p>The programs are on <a href="https://github.com/draconitic-labs/glass-bowl">GitHub</a>, with a checker that runs without us.</p>
+  </section>
+</main>

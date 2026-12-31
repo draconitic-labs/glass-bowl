@@ -1,0 +1,12 @@
+name = "glass-bowl"
+defaultTargets = ["GlassBowl", "bowl-check"]
+
+[[lean_lib]]
+name = "GlassBowl"
+
+[[lean_lib]]
+name = "Sha256"
+
+[[lean_exe]]
+name = "bowl-check"
+root = "Main"

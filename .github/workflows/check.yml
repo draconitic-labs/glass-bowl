@@ -1,0 +1,11 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+      - run: cd lean && "$HOME/.elan/bin/lake" build
+      - run: lean/.lake/build/bin/bowl-check examples/draw-1.txt
+      - run: cd web && npm ci && npm test && npm run build
