@@ -91,7 +91,37 @@ function finished() {
   $('named-label').hidden = $('after').hidden = false; $('post-h').textContent = 'Post the result';
   $('get-open').onclick = () => save(`draw-${S.number}-for-the-observer.txt`, S.sealed + S.result + openText(entriesOf()));
   $('get-record').onclick = () => { save(`${fileName(f.draw.title)}-record.txt`, record(f, order, seats)); saved = true; };
-  notice();
+  notice(); sheet(f, order, seats);
+}
+// One page about the draw, for the client or whoever asks.
+function sheet(f, all, seats) {
+  const t = timeOf(f.draw.round), won = all.slice(0, seats), next = all.slice(seats, seats + 5), few = won.length <= 60;
+  const line = (label) => el('p', { className: 'gb-sign' }, el('span', {}, label));
+  $('cert-sheet').replaceChildren(
+    el('h2', {}, 'Record of a draw'),
+    el('p', {}, el('b', {}, f.draw.title), `, draw ${S.number} at draconitic.com/glass-bowl`),
+    el('p', { id: 'cert-for' }), el('p', { id: 'cert-by' }),
+    el('p', {}, `Drawn ${when(t)}.`),
+    el('h3', {}, 'How the winners were found'),
+    el('ol', {},
+      el('li', {}, `The list of ${count(all.length, 'entrant')} was sealed ${when(S.at)}, ${away(t - S.at)} before the draw. A public register has kept its fingerprint since then.`),
+      el('li', {}, `The draw was decided by round ${f.draw.round.toLocaleString('en-US')} of drand’s quicknet, a public random number. The round was sealed with the list. The number came out at the time of the draw and carries the network’s signature.`),
+      el('li', {}, `The list and that number together give every entrant a ticket. The lowest ${seats > 1 ? `${seats.toLocaleString('en-US')} win` : 'one wins'}. ${all.some((p) => p.times > 1) ? 'Someone who entered more than once has that many chances' : 'Everyone has the same chance'}, and nobody can win twice.`)),
+    el('h3', {}, won.length > 1 ? 'The winners' : 'The winner'),
+    few ? el('ol', { className: won.length > 8 ? 'gb-cols' : '' }, ...won.map((p) => el('li', {}, p.name))) : el('p', {}, `${count(won.length, 'winner')}, named in the full record.`),
+    ...(next.length ? [el('p', {}, `Next in line: ${next.map((p) => p.name).join(', ')}${all.length > seats + 5 ? ' …' : '.'}`)] : []),
+    el('h3', {}, 'To check it'),
+    el('p', {}, 'Open this address and type a name. The page shows whether it was on the sealed list and whether it won.'),
+    el('p', { className: 'gb-small' }, linkOf()),
+    el('p', {}, 'This can’t show whether every entry that came in was put on the list.'),
+    el('h3', {}, 'Statement'),
+    el('p', { className: 'gb-write', contentEditable: 'true', ariaLabel: 'Statement, which you can change' }, 'The list has every valid entry that was received. The winners were selected from it by a computer process, in accordance with the laws of chance.'),
+    line('Name'), line('Signature and date'),
+    el('p', { className: 'gb-small' }, `Fingerprint of the sealed list: ${f.print}`), el('p', { className: 'gb-small' }, `Random number: ${f.result.random}`));
+  $('cert').hidden = false; named();
+}
+function named() {
+  for (const [id, to, say] of [['for', 'cert-for', 'For'], ['by', 'cert-by', 'Run by']]) { const v = $(id).value.trim(); $(to).hidden = !v; $(to).textContent = `${say}: ${v}`; }
 }
 function notice() {
   const f = parse(S.sealed + S.result), won = order.filter((p) => p.won).map((p) => p.name), named = $('named').checked;
@@ -130,6 +160,8 @@ for (const id of ['names', 'twice']) $(id).addEventListener('input', words);
 $('soon').addEventListener('change', setTime);
 $('seal').addEventListener('click', sealNow);
 $('retry').addEventListener('click', drawNow);
+for (const id of ['for', 'by']) $(id).addEventListener('input', named);
+$('cert-print').addEventListener('click', () => { document.documentElement.classList.add('gb-printing'); print(); document.documentElement.classList.remove('gb-printing'); });
 $('named').addEventListener('change', notice);
 $('get-keep').addEventListener('click', () => { save(`${fileName(parse(S.sealed).draw.title)}-KEEP-PRIVATE.json`, JSON.stringify(S, null, 1), 'application/json'); saved = true; });
 $('old').addEventListener('change', async (e) => {

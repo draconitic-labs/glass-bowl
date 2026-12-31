@@ -99,7 +99,8 @@ $('file').addEventListener('change', async (e) => {
       || (file.result && JSON.stringify(file.result) !== JSON.stringify(it.result) ? 'The result in this file isn’t the one that was published.' : '');
     out.className = wrong ? 'bad' : 'won';
     out.textContent = wrong || `Every one of the ${count(it.entries.length, 'entry', 'entries')} is where the rule puts it.`;
-    if (!wrong) certificate(it, meta);
+    if (!wrong && meta.at < timeOf(it.draw.round)) certificate(it, meta);
+    else if (!wrong) out.textContent += ' For a certificate, open the page of the draw by its number first, because the register knows when the list was sealed.';
   } catch (x) { out.className = 'bad'; out.textContent = x.message; }
   e.target.value = '';
 });

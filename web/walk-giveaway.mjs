@@ -44,6 +44,8 @@ console.log('without the key:', await text(bare, 'g-mine'));
 await run.bringToFront();
 for (let i = 0; i < 60 && !(await text(run, 'won')); i++) await wait(4000);
 console.log('drawn:', await text(run, 'won'), '|', await text(run, 'draw-say')); console.log(await text(run, 'notice')); await shot(run, 'give-drawn');
+await run.type('#for', 'A made-up brand'); await run.type('#by', 'A made-up agency'); await (await run.$('#cert')).screenshot({ path: join(shots, 'give-cert.png') });
+await run.evaluate(() => document.documentElement.classList.add('gb-printing')); await run.pdf({ path: join(shots, 'give-cert.pdf'), format: 'A4', margin: { top: '18mm', bottom: '18mm', left: '20mm', right: '20mm' } }); await run.evaluate(() => document.documentElement.classList.remove('gb-printing'));
 await run.click('#get-record'); await wait(400); await run.click('#get-open'); await wait(800);
 const result = (await text(run, 'notice')).match(/\/glass-bowl\/draw\/\S+/)[0], after = await open(result);
 console.log('after:', await text(after, 'state'), '|', await text(after, 'g-won'), '|', await text(after, 'g-checks')); console.log(await ask(after, 'ada_quill')); console.log(await ask(after, 'nobody'));

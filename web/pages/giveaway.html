@@ -43,6 +43,7 @@ script: giveaway.js
       <h2>In the UK</h2>
       <p>The advertising code says the prizes in a prize draw go out “in accordance with the laws of chance and, unless winners are selected by a computer process that produces verifiably random results, by an independent person, or under the supervision of an independent person” (<a href="https://www.asa.org.uk/type/non_broadcast/code_section/08.html">rule 8.24</a>). If a computer picks, “<a href="https://www.asa.org.uk/advice-online/promotional-marketing-prize-draws.html">the ASA would expect to see evidence of this</a>.”</p>
       <p>The record you download after the draw has the names in the order drawn, the time the list was sealed, the number and its signature, and how each ticket is worked out. Whether that’s enough is for the ASA to say. The rest of the code, such as what the terms have to include, is up to you.</p>
+      <p>For prize draws that people can pay to enter, the government’s <a href="https://www.gov.uk/government/publications/voluntary-code-of-good-practice-for-prize-draw-operators/voluntary-code-of-good-practice-for-prize-draw-operators">voluntary code</a> asks for the same, “verifiably random and auditable results”, and wants the way winners are drawn explained on the operator’s website (clause 2.2). If your entries are numbered tickets, <a href="/glass-bowl/raffle/">draw from the numbers</a>. Every entry then has the same chance, whether it was paid or free.</p>
     </section>
   </div>
 
@@ -66,8 +67,15 @@ script: giveaway.js
         <div id="after" hidden>
           <p>The record has the names, the winners and how they were found. Keep it in case somebody asks. The observer’s file has codes and no names.</p>
           <div class="gb-do"><button type="button" class="fg-btn small" id="get-record">The record</button><button type="button" class="fg-btn small" id="get-open">For an observer</button></div>
+          <p>There’s also a page to print, below, with room for your client’s name and yours.</p>
         </div>
       </section>
     </div>
+  </section>
+  <section id="cert" class="gb-part" hidden>
+    <h2>A page to hand over</h2>
+    <div class="gb-opts"><label class="wide"><span>For, such as the brand or the charity</span><input type="text" id="for" maxlength="80" autocomplete="off"></label><label class="wide"><span>Run by</span><input type="text" id="by" maxlength="80" autocomplete="off"></label></div>
+    <div class="gb-do"><button type="button" class="fg-btn primary" id="cert-print">Print it</button><span class="gb-hint">You can change the statement before you print. Sign only what’s true for you.</span></div>
+    <div id="cert-sheet" class="gb-sheet"></div>
   </section>
 </main>
