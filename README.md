@@ -49,6 +49,8 @@ Sealed list: 3e93c35a5daa87d161ecbdbd11c7ef3e5bcb7665bd5170d3abd490c000555497
 Random number: d6fb904f0997eb6bcd324964c2f23007dc93b80d7fd05033ba8fc9ade50d1c72 (drand quicknet, round 35299672)
 ```
 
+On the page of the draw, **Check the observer's file** does the same thing in a browser, and prints a [certificate](https://draconitic.com/glass-bowl/charter-schools/) for whoever watched the draw to sign.
+
 The checker works out the fingerprint, the tickets and the places itself. It reads the random number from the file, so compare that with the round at `https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/ROUND`. The page of a draw does this for you, signature included.
 
 [`FORMAT.md`](FORMAT.md) describes the file, line by line, for anyone who wants to write another checker.

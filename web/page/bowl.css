@@ -75,6 +75,20 @@
 .gb-words { margin: 0 0 var(--space-sm); padding-left: 1.4rem; color: var(--color-ink-2); } .gb-words li { padding: var(--space-3xs) 0; } .gb-words .gb-of { margin-left: -1.4rem; list-style: none; color: var(--color-ink); font-weight: 600; }
 .gb-checks li { padding: var(--space-2xs) 0 var(--space-2xs) 1.7rem; position: relative; color: var(--color-ink-2); } .gb-checks li::before { position: absolute; left: 0; content: "✓"; color: var(--in); font-weight: 700; } .gb-checks .no::before { content: "×"; color: var(--color-error); }
 
+/* the certificate, and the rules of states */
+.gb-sheet { max-width: 46rem; padding: clamp(var(--space-md), 5vw, 3.5rem); border-radius: var(--radius-input); background: #fff; }
+.gb .gb-sheet :is(h2, h3, p, b, li, td, th) { color: #16181a; } .gb .gb-sheet h2 { margin-bottom: var(--space-md); } .gb .gb-sheet h3 { margin: var(--space-md) 0 var(--space-2xs); font-size: 1rem; }
+.gb-sheet :is(p, li, td, th) { font-size: 0.95rem; line-height: 1.5; } .gb .gb-sheet p { margin-bottom: var(--space-xs); } .gb-sheet ol { margin: 0 0 var(--space-xs); padding-left: 1.4rem; }
+.gb-sheet table { width: 100%; margin-bottom: var(--space-sm); border-collapse: collapse; } .gb-sheet :is(th, td) { padding: 0.25rem 0.5rem 0.25rem 0; border-bottom: 1px solid #c9ced3; text-align: left; font-weight: 400; } .gb-sheet thead th { font-size: 0.8rem; }
+.gb .gb-sheet .gb-write { padding: var(--space-xs); border: 1px dashed #8a9198; } .gb .gb-sheet .gb-sign { display: flex; align-items: flex-end; height: 2.6rem; margin: 0; border-bottom: 1px solid #16181a; } .gb-sign span { font-size: 0.8rem; }
+.gb .gb-sheet .gb-small { margin: var(--space-sm) 0 0; overflow-wrap: anywhere; font: 0.7rem/1.4 var(--font-mono); } .gb-sheet .gb-small + .gb-small { margin-top: 0 !important; }
+.gb-rules table { width: 100%; } .gb .gb-rules :is(td, th) { width: 50%; white-space: normal; vertical-align: top; } .gb-rules small { display: block; margin-top: var(--space-3xs); color: var(--color-muted); font-size: var(--text-sm); }
+@media print {
+  .gb-printing, .gb-printing body { background: #fff !important; } .gb-printing body > :not(main), .gb-printing main > :not(#cert), .gb-printing #cert > :not(#cert-sheet) { display: none !important; }
+  .gb-printing :is(main, #cert, .gb-sheet) { max-width: none; margin: 0 !important; padding: 0 !important; } .gb-printing .gb-write { padding: 0 !important; border: 0 !important; }
+  .gb-printing .gb-sheet :is(p, li, td, th) { font-size: 0.82rem; line-height: 1.4; } .gb-printing .gb-sheet :is(th, td) { padding-block: 0.15rem; } .gb-printing .gb-sheet h2 { margin-bottom: 0.6rem; } .gb-printing .gb-sheet .gb-small { font-size: 0.62rem; }
+}
+
 /* a raffle */
 .gb-numbers input[type="number"] { width: 8rem; }
 .gb-board { display: grid; place-items: center; min-height: 15rem; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-sunk); }

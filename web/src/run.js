@@ -249,10 +249,11 @@ function finished() {
   $('after').hidden = false;
   say('draw-say', `The number was ${f.result.random}.`);
   show($('results'), f.draw, r);
-  const by = new Map(r.entries.map((e) => [e.leaf, e]));
-  $('get-results').onclick = () => save(`${fileName(f.draw.title)}-results.csv`, csv([[...S.head, 'Result', 'Waiting list place', 'Code', 'Entry', 'Link'], ...S.rows.map((row, i) => {
+  const by = new Map(r.entries.map((e) => [e.leaf, e])), order = new Map();
+  f.draw.lists.forEach((_, k) => r.entries.filter((e) => e.list === k + 1).sort((a, b) => (a.ticket < b.ticket ? -1 : a.ticket > b.ticket ? 1 : a.leaf < b.leaf ? -1 : 1)).forEach((e, i) => order.set(e.leaf, i + 1)));
+  $('get-results').onclick = () => save(`${fileName(f.draw.title)}-results.csv`, csv([[...S.head, 'Result', 'Waiting list place', 'Order drawn', 'Code', 'Entry', 'Link'], ...S.rows.map((row, i) => {
     const p = S.people[i], e = by.get(leafOf(p)), w = r.lists[p.list - 1].waiting.indexOf(e.leaf) + 1;
-    return [...S.head.map((_, k) => row[k] || ''), e.stage === null ? 'Waiting list' : 'Place', w || '', showCode(p.code), p.child, linkOf(p.code)];
+    return [...S.head.map((_, k) => row[k] || ''), e.stage === null ? 'Waiting list' : 'Place', w || '', order.get(e.leaf), showCode(p.code), p.child, linkOf(p.code)];
   })]), 'text/csv');
   $('get-open').onclick = () => save(`draw-${S.number}-for-the-observer.txt`, S.sealed + S.result + openText(S.people));
 }

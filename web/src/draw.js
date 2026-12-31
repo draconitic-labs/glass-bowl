@@ -1,6 +1,7 @@
 // The page of one draw. A family needs its code, and everything is worked out here.
 import { check, cleanCode, find, numbersOf, own, parse, showCode, takes, timeOf } from './bowl.js';
 import { genuine } from './beacon.js';
+import { certificate } from './certificate.js';
 import { showRaffle } from './numbers.js';
 import { $, away, count, el, stageWords, ticketLine, when, whoWords } from './view.js';
 
@@ -86,6 +87,7 @@ $('file').addEventListener('change', async (e) => {
   const f = e.target.files[0];
   if (!f) return;
   const out = $('whole');
+  $('cert').hidden = true;
   try {
     const it = parse(await f.text());
     if (!file) { file = it; meta = {}; page(); }
@@ -95,6 +97,7 @@ $('file').addEventListener('change', async (e) => {
       || (file.result && JSON.stringify(file.result) !== JSON.stringify(it.result) ? 'The result in this file isn’t the one that was published.' : '');
     out.className = wrong ? 'bad' : 'won';
     out.textContent = wrong || `Every one of the ${count(it.entries.length, 'entry', 'entries')} is where the rule puts it.`;
+    if (!wrong) certificate(it, meta);
   } catch (x) { out.className = 'bad'; out.textContent = x.message; }
   e.target.value = '';
 });
