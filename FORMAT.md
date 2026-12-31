@@ -88,7 +88,7 @@ name KEY NAME
 
 Take the SHA-256 of that line without a line feed. Each of the first 16 bytes gives one character of the code: its lowest five bits, counted into `0123456789ABCDEFGHJKMNPQRSTVWXYZ`.
 
-`NAME` is in Unicode's NFKC form and in lower case, without invisible format characters (category Cf), with each run of spaces as one space, none at the ends, and no `@` at the start. `CHILD` is always 1. `SLIPS` is how many times the name entered.
+`NAME` is in Unicode's NFKC form and in lower case, without invisible format characters (category Cf), with curly apostrophes (U+2018, U+2019 and U+02BC) as straight ones, with each run of spaces as one space, none at the ends, and no `@` at the start. `CHILD` is always 1. `SLIPS` is how many times the name entered.
 
 The page of the draw reads the key from its own address, after the `#`: `#k=KEY`. Each winner's name can follow as `&w=NAME`. A browser never sends that part, and the page checks each name against the sealed list.
 

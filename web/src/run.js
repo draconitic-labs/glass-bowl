@@ -187,7 +187,9 @@ function show(box, draw, r, trial) {
 // ---------------------------------------------------------------- 3. seal
 const kept = () => JSON.stringify({ glassBowl: 1, number: S.number, key: S.key, sealed: S.sealed, head: S.head, rows: S.rows, people: S.people, result: S.result, signature: S.signature }, null, 1);
 const linkOf = (code) => `${HOME}?n=${S.number}#${code}`;
-const csv = (rows) => '\uFEFF' + rows.map((r) => r.map((c) => (/[",\n]/.test(String(c)) ? `"${String(c).replace(/"/g, '""')}"` : /^[=+\-@]/.test(String(c)) ? `'${c}` : c)).join(',')).join('\r\n') + '\r\n';
+// A cell that starts like a formula gets an apostrophe, so a spreadsheet shows it and doesn't run it.
+const cell = (c) => { const s = String(c).replace(/^(?=[=+\-@\t])/, "'"); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const csv = (rows) => '\uFEFF' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
 
 function keep() { save(`${fileName(parse(S.sealed).draw.title)}-KEEP-PRIVATE.json`, kept(), 'application/json'); S.saved = true; $('keep-note').hidden = true; }
 function codes() { save(`${fileName(parse(S.sealed).draw.title)}-codes.csv`, csv([[...S.head, 'Code', 'Entry', 'Link'], ...S.rows.map((r, i) => [...S.head.map((_, k) => r[k] || ''), showCode(S.people[i].code), S.people[i].child, linkOf(S.people[i].code)])]), 'text/csv'); }

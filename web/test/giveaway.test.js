@@ -10,6 +10,7 @@ const made = (random) => {
 };
 test('how a name is written makes no difference', () => {
   for (const s of ['@Ada_Quill', ' ada_quill ', 'ADA_QUILL', 'ada\u200b_quill']) assert.equal(nameCode(key, s), nameCode(key, 'ada_quill'));
+  for (const s of ['O’Neil@example.com', "O'NEIL@example.com ", 'oʼneil@example.com']) assert.equal(nameCode(key, s), nameCode(key, "o'neil@example.com"));
   assert.notEqual(nameCode(key, 'ada quill'), nameCode(key, 'adaquill'));
   assert.notEqual(nameCode('0123456789ABCDEG', 'ada'), nameCode(key, 'ada'));
   assert.match(nameCode(key, 'Zoë 🎉'), /^[0-9A-HJKMNP-TV-Z]{16}$/);

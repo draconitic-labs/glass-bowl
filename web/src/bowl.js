@@ -125,8 +125,9 @@ export function drawNumbers(file, numbers, random) {
 
 // ---- giveaways ----
 // The code of an entrant comes from the name and one key for the whole draw. Whoever has the key can
-// look up a name, and nobody can put another name on a code once the list is sealed.
-export const tidy = (s) => s.normalize('NFKC').replace(/\p{Cf}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/^@/, '');
+// look up a name, and nobody can put another name on a code once the list is sealed. Phones type a
+// curly apostrophe where a list has a straight one, so the two count as the same.
+export const tidy = (s) => s.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[‘’ʼ]/g, "'").toLowerCase().replace(/\s+/g, ' ').trim().replace(/^@/, '');
 export const nameCode = (key, name) => Array.from(sha256(utf8ToBytes(`name ${key} ${tidy(name)}`)).slice(0, 16), (x) => ALPHABET[x & 31]).join('');
 // people: [{ name, times }]. Everyone has one place at most, and a slip for each time they entered.
 export const giveaway = (title, round, winners, key, people) => ({

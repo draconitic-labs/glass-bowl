@@ -5,7 +5,7 @@ import { clock } from './names.js';
 import { $, away, count, el, fileName, save, when } from './view.js';
 
 const API = '/glass-bowl/api', HOME = 'https://draconitic.com/glass-bowl/draw/', MOST = 20000;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/, HAS = /[^\s@]@[^\s@]+\.[^\s@]/;
 const say = (id, text, bad) => { $(id).textContent = text; $(id).classList.toggle('bad', !!bad); };
 let S = null, ticking, order = [], saved = true;
 
@@ -23,7 +23,8 @@ function read() {
 }
 function words() {
   const { people, lines } = read();
-  say('in-say', !lines ? '' : people.length === lines ? count(lines, 'entrant') + '.' : `${count(people.length, 'entrant')}. ${count(lines - people.length, 'line')} had a name that was already there.`);
+  const more = people.filter((p) => HAS.test(tidy(p.name)) && !EMAIL.test(tidy(p.name))).length;
+  say('in-say', !lines ? '' : `${count(people.length, 'entrant')}.${people.length < lines ? ` ${count(lines - people.length, 'line')} had a name that was already there.` : ''}${more ? ` ${count(more, 'line has', 'lines have')} more than an email address. People look themselves up by the whole line, so leave only the address.` : ''}`, !!more);
 }
 const setTime = () => { $('at-label').hidden = $('soon').value !== 'at'; };
 
@@ -48,6 +49,9 @@ async function sealNow() {
 }
 
 const linkOf = (won = []) => `${HOME}?n=${S.number}#${new URLSearchParams([['k', S.key], ...won.map((w) => ['w', w])])}`;
+// What people have to type to find themselves.
+const mails = () => S.people.filter((p) => EMAIL.test(p.name)).length;
+const typed = (name, mail, either) => (!mails() ? name : mails() === S.people.length ? mail : either);
 const entriesOf = () => giveaway('', 0, 1, S.key, S.people).entries;
 function sealed() {
   const { draw } = parse(S.sealed), t = timeOf(draw.round);
@@ -56,8 +60,8 @@ function sealed() {
   $('done-title').textContent = draw.title;
   $('done-when').textContent = when(t);
   if (S.result) return finished();
-  $('post-h').textContent = 'Post this now';
-  $('notice').value = `${draw.title}: ${count(draw.lists[0].seats, 'winner')} from ${count(S.people.length, 'entrant')}, drawn ${when(t)}.\n\nThe list is closed. Type your name here to see that you’re in, and come back for the result:\n${linkOf()}`;
+  $('post-h').textContent = mails() ? 'Send this to everyone who entered' : 'Post this now';
+  $('notice').value = `${draw.title}: ${count(draw.lists[0].seats, 'winner')} from ${count(S.people.length, 'entrant')}, drawn ${when(t)}.\n\nThe list is closed. Type ${typed('your name', 'the email address you entered with', 'the name or email address you entered with')} here to see that you’re in, and come back for the result:\n${linkOf()}`;
   clearInterval(ticking);
   ticking = setInterval(() => { const ms = t - Date.now(); $('clock').textContent = clock(ms); if (ms < -1500) { clearInterval(ticking); drawNow(); } }, 250);
 }
@@ -87,8 +91,8 @@ function finished() {
   $('clock').hidden = $('retry').hidden = true;
   $('won').replaceChildren(...order.slice(0, seats).map((p, i) => el('li', {}, el('span', {}, seats > 1 ? `Winner ${i + 1}` : 'Winner'), el('b', {}, p.name))));
   say('draw-say', order.length > seats ? `Next in line, if a prize isn’t claimed: ${order.slice(seats, seats + 5).map((p) => p.name).join(', ')}${order.length > seats + 5 ? ' …' : '.'}` : '');
-  $('named').checked = !S.people.some((p) => EMAIL.test(p.name));
-  $('named-label').hidden = $('after').hidden = false; $('post-h').textContent = 'Post the result';
+  $('named').checked = !mails();
+  $('named-label').hidden = $('after').hidden = false; $('post-h').textContent = mails() ? 'Send the result' : 'Post the result';
   $('get-open').onclick = () => save(`draw-${S.number}-for-the-observer.txt`, S.sealed + S.result + openText(entriesOf()));
   $('get-record').onclick = () => { save(`${fileName(f.draw.title)}-record.txt`, record(f, order, seats)); saved = true; };
   notice(); sheet(f, order, seats);
@@ -111,7 +115,7 @@ function sheet(f, all, seats) {
     few ? el('ol', { className: won.length > 8 ? 'gb-cols' : '' }, ...won.map((p) => el('li', {}, p.name))) : el('p', {}, `${count(won.length, 'winner')}, named in the full record.`),
     ...(next.length ? [el('p', {}, `Next in line: ${next.map((p) => p.name).join(', ')}${all.length > seats + 5 ? ' …' : '.'}`)] : []),
     el('h3', {}, 'To check it'),
-    el('p', {}, 'Open this address and type a name. The page shows whether it was on the sealed list and whether it won.'),
+    el('p', {}, `Open this address and type ${typed('a name', 'an entrant’s email address', 'an entrant’s name or email address')}. The page shows whether it was on the sealed list and whether it won.`),
     el('p', { className: 'gb-small' }, linkOf()),
     el('p', {}, 'This can’t show whether every entry that came in was put on the list.'),
     el('h3', {}, 'Statement'),
@@ -125,7 +129,7 @@ function named() {
 }
 function notice() {
   const f = parse(S.sealed + S.result), won = order.filter((p) => p.won).map((p) => p.name), named = $('named').checked;
-  $('notice').value = `${f.draw.title}: ${named ? `${won.length > 1 ? 'the winners are' : 'the winner is'} ${won.join(', ')}.` : 'the winners are drawn.'}\n\nThe list was sealed before the number that decided it existed. Check it here, and type your own name to see your result:\n${linkOf(named ? won : [])}`;
+  $('notice').value = `${f.draw.title}: ${named ? `${won.length > 1 ? 'the winners are' : 'the winner is'} ${won.join(', ')}.` : 'the winners are drawn.'}\n\nThe list was sealed before the number that decided it existed. Check it here, and type ${typed('your own name', 'the email address you entered with', 'the name or email address you entered with')} to see your result:\n${linkOf(named ? won : [])}`;
 }
 const utc = (ms) => new Date(ms).toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
 function record(f, all, seats) {
@@ -149,7 +153,7 @@ HOW A WINNER IS FOUND
 Every name has a ticket: the SHA-256 of the fingerprint, the number and the name's code.${all.some((p) => p.times > 1) ? ' Someone with several entries has that many tickets, and the lowest counts.' : ''} The lowest ticket wins, and the next lowest is next.
 A code is made from the name and the key ${S.key}, so a name can't be exchanged after the list is sealed. The steps are written out at
 https://github.com/draconitic-labs/glass-bowl/blob/main/FORMAT.md
-Anyone with the link above can type a name and see whether it was in the draw and whether it won.
+Anyone with the link above can type ${typed('a name', 'an email address', 'a name or an email address')} and see whether it was in the draw and whether it won.
 
 IN THE ORDER DRAWN
 ${all.map((p, i) => `${String(i + 1).padStart(5)}  ${p.won ? 'winner ' : 'reserve'}  ${p.code}  ${p.name}${p.times > 1 ? `  (${p.times} entries)` : ''}`).join('\n')}
